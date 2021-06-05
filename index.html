@@ -1,11 +1,115 @@
 <!DOCTYPE html>
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
     <title>Norberto Taveras | Software Developer</title>
     <script src="/uikit-3.6.22/js/uikit.min.js"></script>
     <script src="/uikit-3.6.22/js/uikit-icons.min.js"></script>
-    <script src="uikit-3.6.22/css/uikit.min.css"></script>
+    <!--<script src="uikit-3.6.22/css/uikit.min.css"></script> -->
+    <script src="jquery.js"></script>
+
+    <!--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.6.22/dist/css/uikit.min.css" /> -->
+    <link rel="stylesheet" href="main.min.css">
+    <!-- UIkit JS -->
+    <!--<script src="https://cdn.jsdelivr.net/npm/uikit@3.6.22/dist/js/uikit.min.js"></script> -->
+    <!--<script src="https://cdn.jsdelivr.net/npm/uikit@3.6.22/dist/js/uikit-icons.min.js"></script> -->
+
+    <script src="https://cdn.jsdelivr.net/npm/handlebars@latest/dist/handlebars.js"></script>
+    <script>
+        // compile the template
+        var template = Handlebars.compile("Handlebars <b>{{doesWhat}}</b>");
+        // execute the compiled template and print the output to the console
+        console.log(template({ doesWhat: "rocks!" }));
+    </script>
 </head>
+
 <body>
-    <h1>testingggg</h1>
+    <a id="about" href="#about" uk-scroll></a>
+
+    <nav uk-sticky="show-on-up: true; animation: uk-animation-slide-top;"
+        class="uk-hidden@s uk-navbar uk-navbar-container">
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-toggle" href="#" uk-toggle="target: #offCanvasNav">
+                <span uk-navbar-toggle-icon></span> <span class="uk-margin-small-left">Menu</span>
+            </a>
+        </div>
+    </nav>
+
+    <div vlass="uk-sticky-placeholder" style="height: 0px; margin: 0px;" hidden=""></div>
+
+    <div id="rootContainer" class="uk-container">
+
+        <div id="offCanvasNav" uk-offcanvas="overlay: true" class="uk-offcanvas">
+            <div class="uk-offcanvas-bar">
+                <button class="uk-offcanvas-close uk-icon uk-close" type="button" uk-close=""><svg width="14"
+                        height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" data-svg="close-icon">
+                        <line fill="none" stroke="#000" stroke-width="1.1" x1="1" y1="1" x2="13" y2="13"></line>
+                        <line fill="none" stroke="#000" stroke-width="1.1" x1="13" y1="1" x2="1" y2="13"></line>
+                    </svg></button>
+                <ul class="uk-nav uk-nav-primary uk-nav-center uk-margin-auto-vertical"
+                    uk-scrollspy-nav="closest: li; scroll: true">
+                    <!-- Navigation -->
+
+                    <li class="uk-active"><a href="#about">About</a></li>
+                    <li class=""><a href="#experience" uk-scroll="">Experience</a></li>
+                    <li class=""><a href="#skills" uk-scroll="">Skills</a></li>
+                    <li><a href="#contact" uk-scroll="">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <nav class="uk-visible@s uk-navbar-container uk-navbar-transparent uk-sticky uk-navbar"
+            uk-sticky="show-on-up: true; animation: uk-animation-slide-top;"
+            class="uk-visible@s uk-navbar-container uk-navbar-transparent uk-sticky uk-navbar" uk-navbar="" style="">
+            <div class="uk-navbar-left">
+                <ul class="uk-navbar-nav" uk-scrollspy-nav="closest: li; scroll: true">
+                    <!-- Navigation -->
+
+                    <li class="uk-active"><a href="#about">About</a></li>
+                    <li class=""><a href="#experience" uk-scroll="">Experience</a></li>
+                    <li class=""><a href="#skills" uk-scroll="">Skills</a></li>
+                    <li><a href="#contact" uk-scroll="">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="uk-sticky-placeholder" style="height: 80px; margin: 0px;" hidden=""></div>
+
+        <div class="uk-margin uk-flex uk-flex-around uk-flex-wrap uk-flex-left@s uk-flex-middle"
+            style="text-justify: space-evenly;">
+            <div class="">
+                <img id="logo" class="uk-align-left@s uk-align-center" src="/img/starlord_128x128xsvg.svg" alt="logo">
+            </div>
+            <div class="">
+                <div id="logoTextContainer" class="uk-align-left@s uk-align-center">
+                    <h1 id="logoText" class="uk-heading-medium headingInline">Norberto Taveras</h1>
+                    <br>
+                    <span id="job">Software Developer</span>
+                    <div class="externalLinksContainer">
+                        <a target="_blank" href="https://github.com/NorbertoTaveras" class="uk-icon-button"
+                            uk-icon="github"></a>
+                        <a target="_blank" href="https://twitter.com/taverasn" class="uk-icon-button"
+                            uk-icon="twitter"></a>
+                        <a target="_blank" href="https://www.linkedin.com/in/norberto-taveras" class="uk-icon-button"
+                            uk-icon="linkedin"></a>
+                    </div>
+                </div>
+            </div>
+            <div id="aboutTextContainer" class="uk-width-expand@l">
+                <p>
+                    I have been developing native mobile applications for iOS and Android for over 7 years. I have a
+                    passion for writing clean, readable, and tested code. I believe software should be naturally
+                    intuitive and adapt to meet people’s needs to improve their everyday lives.
+                </p>
+            </div>
+        </div>
+
+        <a id="projects" href="#projects" uk-scroll=""></a>
+        <h1 class="uk-heading-medium">Featured Projects</h1>
+    </div> <!-- End of Root Container-->
 </body>
+
 </html>
