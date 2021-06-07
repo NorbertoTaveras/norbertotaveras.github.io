@@ -1,23 +1,25 @@
 <!DOCTYPE html>
+<html class="" lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
+    <link rel="shortcut icon" type="image/png" href="/img/starlord_128x128xsvg.svg">
+
     <title>Norberto Taveras | Software Developer</title>
+
     <script src="/uikit-3.6.22/js/uikit.min.js"></script>
     <script src="/uikit-3.6.22/js/uikit-icons.min.js"></script>
-    <!--<script src="uikit-3.6.22/css/uikit.min.css"></script> -->
+
+    <script src="uikit-2.27.5/js/uikit.min.js"></script>
+    <script src="uikit-2.27.5/css/uikit.almost-flat.min.css"></script>
     <script src="jquery.js"></script>
 
-    <!--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.6.22/dist/css/uikit.min.css" /> -->
-    <link rel="stylesheet" href="main.min.css">
-    <!-- UIkit JS -->
-    <!--<script src="https://cdn.jsdelivr.net/npm/uikit@3.6.22/dist/js/uikit.min.js"></script> -->
-    <!--<script src="https://cdn.jsdelivr.net/npm/uikit@3.6.22/dist/js/uikit-icons.min.js"></script> -->
-
     <script src="https://cdn.jsdelivr.net/npm/handlebars@latest/dist/handlebars.js"></script>
+
+    <link rel="stylesheet" href="main.min.css">
     <script>
         // compile the template
         var template = Handlebars.compile("Handlebars <b>{{doesWhat}}</b>");
@@ -38,7 +40,7 @@
         </div>
     </nav>
 
-    <div vlass="uk-sticky-placeholder" style="height: 0px; margin: 0px;" hidden=""></div>
+    <div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;" hidden=""></div>
 
     <div id="rootContainer" class="uk-container">
 
@@ -52,8 +54,8 @@
                 <ul class="uk-nav uk-nav-primary uk-nav-center uk-margin-auto-vertical"
                     uk-scrollspy-nav="closest: li; scroll: true">
                     <!-- Navigation -->
-
                     <li class="uk-active"><a href="#about">About</a></li>
+                    <li class=""><a href="#projects">Projects</a></li>
                     <li class=""><a href="#experience" uk-scroll="">Experience</a></li>
                     <li class=""><a href="#skills" uk-scroll="">Skills</a></li>
                     <li><a href="#contact" uk-scroll="">Contact</a></li>
@@ -67,8 +69,8 @@
             <div class="uk-navbar-left">
                 <ul class="uk-navbar-nav" uk-scrollspy-nav="closest: li; scroll: true">
                     <!-- Navigation -->
-
                     <li class="uk-active"><a href="#about">About</a></li>
+                    <li class=""><a href="#projects">Projects</a></li>
                     <li class=""><a href="#experience" uk-scroll="">Experience</a></li>
                     <li class=""><a href="#skills" uk-scroll="">Skills</a></li>
                     <li><a href="#contact" uk-scroll="">Contact</a></li>
@@ -89,6 +91,7 @@
                     <br>
                     <span id="job">Software Developer</span>
                     <div class="externalLinksContainer">
+                        <a href="" class="uk-icon-button uk-icon-github"></a>
                         <a target="_blank" href="https://github.com/NorbertoTaveras" class="uk-icon-button"
                             uk-icon="github"></a>
                         <a target="_blank" href="https://twitter.com/taverasn" class="uk-icon-button"
@@ -100,16 +103,300 @@
             </div>
             <div id="aboutTextContainer" class="uk-width-expand@l">
                 <p>
-                    I have been developing native mobile applications for iOS and Android for over 7 years. I have a
-                    passion for writing clean, readable, and tested code. I believe software should be naturally
-                    intuitive and adapt to meet people’s needs to improve their everyday lives.
                 </p>
             </div>
         </div>
 
+        <!--Projects-->
         <a id="projects" href="#projects" uk-scroll=""></a>
-        <h1 class="uk-heading-medium">Featured Projects</h1>
+        <h1 class="uk-heading-medium">Projects</h1>
+
+        <!--Grid-->
+        <div class="uk-container" id="projectsContainer">
+            <div uk-grid="" id="projectsGrid" class="uk-grid">
+
+                <div class="uk-width-1-3@m uk-width-1-2@s uk-first-column">
+                    <div class="uk-card uk-card-default">
+
+                        <div class="uk-card-header">
+                            <div class="uk-grid-small uk-flex-middle uk-grid" uk-grid="">
+                                <div class="uk-width-auto uk-first-column">
+                                    <img class="uk-border-circle" src="/img/flixiago_logo.png" width="40"
+                                        height="40">
+                                </div>
+                                <div class="uk-width-expand">
+                                    <h3 class="uk-card-title uk-margin-remove-bottom">Flixiago</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="uk-card-body">
+                            <p>A media binge watch like application for discovering movies &amp; tv-shows, while being able to keep track what has been watched, etc.</p>
+                        </div>
+                        <div class="uk-card-footer">
+                            <div class="tags uk-margin"><span class="uk-badge">Android</span><span
+                                    class="uk-badge">iOS</span><span class="uk-badge">Java</span><span
+                                    class="uk-badge">Swift</span><span class="uk-badge">TMDb API</span><span
+                                    class="uk-badge">Room Persistence</span><span class="uk-badge">Realm</span>
+                                    <span class="uk-badge">Glide</span><span class="uk-badge">Retrofit</span>
+                                    <span class="uk-badge">Alamofire</span></div>
+                            <div>
+                                <a href="" class="uk-button uk-button-text">Read more</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uk-width-1-3@m uk-width-1-2@s">
+                    <div class="uk-card uk-card-default">
+
+                        <div class="uk-card-header">
+                            <div class="uk-grid-small uk-flex-middle uk-grid" uk-grid="">
+                                <div class="uk-width-auto uk-first-column">
+                                    <img class="uk-border-circle" src="/content/projects/4/icon.png" width="40"
+                                        height="40">
+                                </div>
+                                <div class="uk-width-expand">
+                                    <h3 class="uk-card-title uk-margin-remove-bottom">Newsday</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="uk-card-body">
+                            <p>TODO</p>
+                        </div>
+                        <div class="uk-card-footer">
+                            <div class="tags uk-margin"><span class="uk-badge">Android</span><span
+                                    class="uk-badge">Java</span><span class="uk-badge">Firebase</span><span
+                                    class="uk-badge">Chirp SDK</span></div>
+                            <div>
+                                <a href="/project/4/OverShare" class="uk-button uk-button-text">Read more</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uk-width-1-3@m uk-width-1-2@s">
+                    <div class="uk-card uk-card-default">
+
+                        <div class="uk-card-header">
+                            <div class="uk-grid-small uk-flex-middle uk-grid" uk-grid="">
+                                <div class="uk-width-auto uk-first-column">
+                                    <img class="uk-border-circle" src="/img/tasks_logo.png" width="40"
+                                        height="40">
+                                </div>
+                                <div class="uk-width-expand">
+                                    <h3 class="uk-card-title uk-margin-remove-bottom">Tasks</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="uk-card-body">
+                            <p>A generic todo mobile application developed to explore modern android
+                                tech-stacks and mvvm architecture.
+                            </p>
+                        </div>
+                        <div class="uk-card-footer">
+                            <div class="tags uk-margin"><span class="uk-badge">Android</span><span
+                                    class="uk-badge">Kotlin</span><span class="uk-badge">View Model</span><span
+                                    class="uk-badge">Flow</span><span class="uk-badge">Coroutines</span>
+                                    <span class="uk-badge">Room Persistence</span><span class="uk-badge">Data Store</span>
+                                    <span class="uk-badge">Data Binding</span></div>
+                            <div>
+                                <a href="/project/1/Fuse for Spotify" class="uk-button uk-button-text">Read more</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <button id="loadMoreProjects" class="uk-button uk-button-primary uk-button-small uk-align-center"
+                style="display: none;">Load More</button>
+        </div>
+        <p></p>
+
+        <!--Experience-->
+        <script id="experienceSectionTemplate" type="text/x-handlebars-template">
+
+        <div class="experienceItemContainer" uk-grid>
+            <div class="uk-width-auto"><img class="experienceIcon" src="{{icon}}" /></div>
+            <div class="experienceItemContent uk-width-expand">
+                <h3>{{title}}</h3><span>{{date}}</span>
+                <h5 class="uk-h5 equal-margin">{{role}}</h5>
+                <p>
+                    {{description}}
+                </p>
+            </div>
+        </div>
+        </script>
+
+        <a id="experience" href="#experience" uk-scroll=""></a>
+        <h1 class="uk-heading-medium">Experience</h1>
+
+        <div id="experienceContainer" class="uk-container">
+            <dl id="experienceDescList" class="uk-description-list uk-description-list-divider">
+
+                <div class="experienceItemContainer uk-grid" uk-grid="">
+                    <div class="uk-width-auto uk-first-column"><img class="experienceIcon"
+                            src="/img/starlord_128x128xsvg.svg"></div>
+                    <div class="experienceItemContent uk-width-expand">
+                        <h3>Independent Software Developer</h3><span>2013 - Present</span>
+                        <h5 class="uk-h5 equal-margin"></h5>
+                        <p>
+                            Developed a variety of Desktop &amp; Mobile Applications.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="experienceItemContainer uk-grid" uk-grid="">
+                    <div class="uk-width-auto uk-first-column"><img class="experienceIcon"
+                            src="/img/fullsailuniversity-logo.png"></div>
+                    <div class="experienceItemContent uk-width-expand">
+                        <h3>Full Sail University</h3><span>Feb 2016 - Mar 2018</span>
+                        <h5 class="uk-h5 equal-margin">Bachelor of Science - BS, Software Development,</h5>
+                        <p>
+                            Real-world curriculum developed based on relevant industry feedback in an engaging hands-on
+                            fast-paced immersive environment. Course Highlights: Data Structures &amp; Algorithms,
+                            Software Architecture, Software Engineering, Computer Organization &amp; Architecture,
+                            Operating Systems, Software Test &amp; Quality Assurance, Information &amp; Database
+                            Systems,
+                            Computer Networks, Machine Intelligence Systems, Software Integration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="experienceItemContainer uk-grid" uk-grid="">
+                    <div class="uk-width-auto uk-first-column"><img class="experienceIcon"
+                            src="/img/fullsailuniversity-logo.png"></div>
+                    <div class="experienceItemContent uk-width-expand">
+                        <h3>Full Sail University</h3><span>Jun 2018 - Feb 2020</span>
+                        <h5 class="uk-h5 equal-margin">Bachelor of Science - BS, Mobile Development</h5>
+                        <p>
+                            Real-world curriculum developed based on relevant industry feedback in an engaging hands-on
+                            fast-paced immersive environment. Course Highlights: Mobile Development Frameworks (iOS
+                            &amp; Android), Java I &amp; II, Mobile User Experience, Advanced Interface Design,
+                            Integrated Product Development, Advanced Scalable Data Infrastructures, Emerging Interface
+                            Design, Database Structures, Interfaces &amp; Usability, Visual Frameworks, Apple
+                            Programming Language, Team Collaboration, Creative Presentation.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="experienceItemContainer uk-grid" uk-grid="">
+                    <div class="uk-width-auto uk-first-column"><img class="experienceIcon"
+                            src="/img/flixiago_logo.png"></div>
+                    <div class="experienceItemContent uk-width-expand">
+                        <h3>Flixiago (iOS &amp; Android)</h3><span>April 2019 - May 2019</span>
+                        <h5 class="uk-h5 equal-margin">Lead Developer &amp; Designer</h5>
+                        <p>
+                            Flixiago is a mobile application for browsing movies/tv-shows based on modern Android
+                            tech-stacks and MVC architecture.
+                            The purpose of this project is to showcase my own expertise of android app develoment with
+                            Java. Alsom utilizing the best practices, libraries and tools.
+                        </p>
+                    </div>
+                </div>
+
+            </dl>
+        </div>
+
+        <!--Skills-->
+        <script id="skillsSectionTemplate" type="text/x-handlebars-template">
+
+            <dt>{{title}}</dt>
+            <dd>{{content}}</dd>
+        
+        </script>
+
+        <a id="skills" href="#skills" uk-scroll=""></a>
+        <h1 class="uk-heading-medium">Skills</h1>
+
+        <div id="skillsContainer" class="uk-container">
+            <dl id="skillsDescList" class="uk-description-list uk-description-list-divider">
+
+                <dt>Programming Languages</dt>
+                <dd>Objective-C, Swift, Java, Kotlin, C#, C/C++, Python</dd>
+
+                <dt>Libraries &amp; Frameworks</dt>
+                <dd>UIKit/Cocoa, Core Bluetooth, Google Maps SDK, Multipeer Connectivity,
+                    Alamofire, Kingfisher, Retrofit, Glide, <br>Object Mapper, Google Material, URL Session
+                    Flow, Data Store, View Model, Data Binding
+                </dd>
+
+                <dt>Tools &amp; Platforms</dt>
+                <dd>Git, Android, Visual Studio, Windows Forms, iOS, macOs, watchOS, tvOS, Linux, TMDb API, News API,
+                    Riot Games API</dd>
+
+                <dt>Databases</dt>
+                <dd>MySQL, SQLite, Firebase (Cloud Firestore/Cloud Storage), Room, Core Data, Realm</dd>
+
+                <dt>Design</dt>
+                <dd>Adobe XD, Sketch, Figma</dd>
+
+                <dt>Other</dt>
+                <dd>Reverse engineering, Data Structures &amp; Algorithms, UI &amp; Unit Testing, Micro
+                    Controllers/Arduino, <br>Data Visualization &amp; Modeling, Machine Learning
+                </dd>
+
+            </dl>
+        </div>
+
+        <!--Contact-->
+        <a id="contact" href="#contact" uk-scroll=""></a>
+        <h1 class="uk-heading-medium">Contact</h1>
+
+        <div id="contactFormContainer" class="uk-container uk-width-2-3@m uk-align-left">
+            <form id="contactForm" class="uk-form-stacked" method="post" action="#contact-msg" novalidate="novalidate">
+                <fieldset class="uk-fieldset">
+                    <div class="uk-margin">
+                        <label for="contactFormName" class="uk-form-label">Name</label>
+                        <input name="name" id="contactFormName" class="uk-input uk-width-1-1" required=""
+                            autocomplete="name" placeholder="First Last" type="text"
+                            style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABHklEQVQ4EaVTO26DQBD1ohQWaS2lg9JybZ+AK7hNwx2oIoVf4UPQ0Lj1FdKktevIpel8AKNUkDcWMxpgSaIEaTVv3sx7uztiTdu2s/98DywOw3Dued4Who/M2aIx5lZV1aEsy0+qiwHELyi+Ytl0PQ69SxAxkWIA4RMRTdNsKE59juMcuZd6xIAFeZ6fGCdJ8kY4y7KAuTRNGd7jyEBXsdOPE3a0QGPsniOnnYMO67LgSQN9T41F2QGrQRRFCwyzoIF2qyBuKKbcOgPXdVeY9rMWgNsjf9ccYesJhk3f5dYT1HX9gR0LLQR30TnjkUEcx2uIuS4RnI+aj6sJR0AM8AaumPaM/rRehyWhXqbFAA9kh3/8/NvHxAYGAsZ/il8IalkCLBfNVAAAAABJRU5ErkJggg==&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%; cursor: auto;">
+                    </div>
+                    <div class="uk-margin">
+                        <label for="contactFormEmail" class="uk-form-label">Email</label>
+                        <input id="contactFormEmail" name="email" class="uk-input uk-width-1-1" required=""
+                            autocomplete="email" placeholder="me@example.com" type="email">
+                    </div>
+                    <div class="uk-margin">
+                        <label for="contactFormPhone" class="uk-form-label">Phone Number (optional)</label>
+                        <input id="contactFormPhone" name="phone" class="uk-input uk-width-1-1" autocomplete="tel"
+                            type="phone" placeholder="+1 (555) 555-5555">
+                    </div>
+                    <div class="uk-margin">
+                        <label for="contactFormMessage" class="uk-form-label">Message</label>
+                        <textarea id="contactFormMessage" name="message" required="" class="uk-textarea uk-width-1-1"
+                            placeholder="Write a message."></textarea>
+                    </div>
+                    <div class="uk-margin">
+                        <div class="g-recaptcha" data-sitekey="6LcbUMwUAAAAANRph3kbgY-F2L9BOnumlUoc52-k">
+                            <div style="width: 304px; height: 78px;">
+                                <div><iframe title="reCAPTCHA"
+                                        src="https://www.google.com/recaptcha/api2/anchor?ar=2&amp;k=6LcbUMwUAAAAANRph3kbgY-F2L9BOnumlUoc52-k&amp;co=aHR0cHM6Ly9iYWlsZXlzZXltb3VyLmNvbTo0NDM.&amp;hl=en&amp;v=CdDdhZfPbLLrfYLBdThNS0-Y&amp;size=normal&amp;cb=6i61oli0qpwj"
+                                        role="presentation" name="a-u807hjh3uypw" scrolling="no"
+                                        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation"
+                                        width="304" height="78" frameborder="0"></iframe></div><textarea
+                                    id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response"
+                                    style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea>
+                            </div><iframe style="display: none;"></iframe>
+                        </div>
+                    </div>
+                    <div class="uk-margin">
+                        <button class="uk-button uk-button-primary" type="submit">Submit</button>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
     </div> <!-- End of Root Container-->
+
+    <!--Footer-->
+    <div id="homeFooter" class="uk-container uk-width-1-1">
+        <div class="externalLinksContainer externalLinksContainer-footer uk-align-center uk-width-auto">
+            <a target="_blank" href="https://github.com/atomikpanda" class="uk-icon-button" uk-icon="github"></a>
+            <a target="_blank" href="https://twitter.com/taverasn" class="uk-icon-button" uk-icon="twitter"></a>
+            <a target="_blank" href="https://www.linkedin.com/in/norberto-taveras" class="uk-icon-button"
+                uk-icon="linkedin"></a>
+        </div>
+    </div>
 </body>
 
 </html>
