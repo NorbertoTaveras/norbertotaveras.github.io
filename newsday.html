@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="shortcut icon" type="image/png" href="/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <title>Projects | Newsday</title>
+
+    <script src="/uikit-3.6.22/js/uikit.min.js"></script>
+    <script src="/uikit-3.6.22/js/uikit-icons.min.js"></script>
+    <script src="jquery.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/handlebars@latest/dist/handlebars.js"></script>
+    <link rel="stylesheet" href="main.min.css">
+</head>
+
+<body data-new-gr-c-s-check-loaded="8.878.0" data-gr-ext-installed="">
+    <script id="projectPageTemplate" type="text/x-handlebars-template">
+    <img class="appIconRounded projectPageIcon" src="/content/projects/{{id}}/icon.png"/>
+    <h1 class="uk-heading-medium">{{name}}</h1>
+    <div class="uk-width-1-2@m">
+        {{#tag tags}}{{name}}{{/tag}}
+    </div>
+</script>
+    <div class="uk-container uk-margin" id="projectInfoContainer">
+        <ul class="uk-breadcrumb">
+            <li><a href="/#projects">Projects</a></li>
+            <!-- <li><a href=""></a></li> -->
+            <li><span id="breadcrumbActiveTitle">Newsday</span></li>
+        </ul>
+        <img class="appIconRounded projectPageIcon" src="newsday/NewsDay_Logo_Circle.png">
+        <h1 class="uk-heading-medium">Newsday</h1>
+
+        <a target="_blank" href="https://github.com/NorbertoTaveras/NewsDay" class="uk-icon-button" uk-icon="github"></a>
+        
+        <div class="uk-width-1-2@m">
+            <p></p>
+            <div class="tags uk-margin"><span class="uk-badge">iOS</span>
+                <span class="uk-badge">watchOS</span><span class="uk-badge">Swift</span><span
+                    class="uk-badge">UI Kit</span><span class="uk-badge">URL Session</span><span
+                    class="uk-badge">Kingfisher</span>
+                <span class="uk-badge">News API</span>
+            </div>
+        </div>
+        <p>Newsday is a news application that consumes the News API where users can discover and read articles.</p>
+        <p></p>
+        <h2>Features</h2>
+        <ul>
+            <li>Retrieve News Headlines & Sources With URL Session</li>
+            <li>Categorized Sources</li>
+            <li>Details of Articles</li>
+            <li>Asynchronously Download/Cache Images</li>
+            <li>Manual JSON Parsing</li>
+            <li>Display Specific Aritcle Through Webview</li>
+            <li>watchOS Integration</li>
+        </ul>
+
+        <h2>Tech Stack & Open Source Libraries</h2>
+        <ul>
+            <li>iOS 14.1+</li>
+            <li>watchOS 5.3+</li>
+            <li>Swift</li>
+            <li>Architecture
+                <ul>
+                    <li>Model-View-Controller</li>
+                    <li>Repository Pattern</li>
+                </ul>
+            </li>
+            <li><a href="https://developer.apple.com/documentation/watchconnectivity">Watch Connectivity</a></li>
+            <li><a href="https://developer.apple.com/documentation/foundation/urlsession">URL Session</a></li>
+            <li><a href="https://github.com/onevcat/Kingfisher">Kingfisher</a></li>
+            <li><a href="https://newsapi.org/">News API</a></li>
+        </ul>
+
+        <h2>Demo</h2>
+
+        <img src="newsday/Newsday_Demo.gif" />
+        <img src="newsday/newsday_watchos_demo.gif" />
+    </div>
+</body>
+
+</html>
