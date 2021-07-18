@@ -6631,6 +6631,23 @@ html {
  -ms-user-select:none;
  user-select:none
 }
+.educationItemContainer h5.equal-margin {
+    margin-top:20px
+   }
+   .educationItemContainer h3 {
+    display:inline
+   }
+   .educationItemContainer span {
+    padding-left:10px
+   }
+   .educationItemContainer .educationIcon {
+    width:48px;
+    height:48px;
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none
+   }
 #contactForm label.uk-form-danger {
  display:block
 }

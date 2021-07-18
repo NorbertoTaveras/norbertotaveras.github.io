@@ -52,6 +52,7 @@
                     <!-- Navigation -->
                     <li class="uk-active"><a href="#about">About</a></li>
                     <li class=""><a href="#projects">Projects</a></li>
+                    <li class=""><a href="#education" uk-scroll="">Education</a></li>
                     <li class=""><a href="#experience" uk-scroll="">Experience</a></li>
                     <li class=""><a href="#skills" uk-scroll="">Skills</a></li>
                     <li><a href="#contact" uk-scroll="">Contact</a></li>
@@ -67,6 +68,7 @@
                     <!-- Navigation -->
                     <li class="uk-active"><a href="#about">About</a></li>
                     <li class=""><a href="#projects">Projects</a></li>
+                    <li class=""><a href="#education" uk-scroll="">Education</a></li>
                     <li class=""><a href="#experience" uk-scroll="">Experience</a></li>
                     <li class=""><a href="#skills" uk-scroll="">Skills</a></li>
                     <li><a href="#contact" uk-scroll="">Contact</a></li>
@@ -258,6 +260,63 @@
         </div>
         <p></p>
 
+        <!--Education-->
+        <script id="educationSectionTemplate" type="text/x-handlebars-template">
+
+            <div class="educationItemContainer" uk-grid>
+                <div class="uk-width-auto"><img class="educationIcon" src="{{icon}}" /></div>
+                <div class="educationItemContent uk-width-expand">
+                    <h3>{{title}}</h3><span>{{date}}</span>
+                    <h5 class="uk-h5 equal-margin">{{role}}</h5>
+                    <p>
+                        {{description}}
+                    </p>
+                </div>
+            </div>
+            </script>
+
+            <a id="education" href="#education" uk-scroll=""></a>
+            <h1 class="uk-heading-medium">Education</h1>
+
+            <div id="educationContainer" class="uk-container">
+                <dl id="educationDescList" class="uk-description-list uk-description-list-divider">
+    
+                    <div class="educationItemContainer uk-grid" uk-grid="">
+                        <div class="uk-width-auto uk-first-column"><img class="educationIcon"
+                                src="/img/fullsailuniversity-logo.png"></div>
+                        <div class="educationItemContent uk-width-expand">
+                            <h3>Full Sail University</h3><span>Feb. 2016 - Mar. 2018</span>
+                            <h5 class="uk-h5 equal-margin">Bachelor of Science - BS, Software Development,</h5>
+                            <p>
+                                Real-world curriculum developed based on relevant industry feedback in an engaging hands-on
+                                fast-paced immersive environment. Course Highlights: Data Structures &amp; Algorithms,
+                                Software Architecture, Software Engineering, Computer Organization &amp; Architecture,
+                                Operating Systems, Software Test &amp; Quality Assurance, Information &amp; Database
+                                Systems,
+                                Computer Networks, Machine Intelligence Systems, Software Integration.
+                            </p>
+                        </div>
+                    </div>
+    
+                    <div class="educationItemContainer uk-grid" uk-grid="">
+                        <div class="uk-width-auto uk-first-column"><img class="educationIcon"
+                                src="/img/fullsailuniversity-logo.png"></div>
+                        <div class="educationItemContent uk-width-expand">
+                            <h3>Full Sail University</h3><span>Jun. 2018 - Feb. 2020</span>
+                            <h5 class="uk-h5 equal-margin">Bachelor of Science - BS, Mobile Development</h5>
+                            <p>
+                                Real-world curriculum developed based on relevant industry feedback in an engaging hands-on
+                                fast-paced immersive environment. Course Highlights: Mobile Development Frameworks (iOS
+                                &amp; Android), Java I &amp; II, Mobile User Experience, Advanced Interface Design,
+                                Integrated Product Development, Advanced Scalable Data Infrastructures, Emerging Interface
+                                Design, Database Structures, Interfaces &amp; Usability, Visual Frameworks, Apple
+                                Programming Language, Team Collaboration, Creative Presentation.
+                            </p>
+                        </div>
+                    </div>
+                </dl>
+            </div>
+
         <!--Experience-->
         <script id="experienceSectionTemplate" type="text/x-handlebars-template">
 
@@ -280,6 +339,19 @@
             <dl id="experienceDescList" class="uk-description-list uk-description-list-divider">
 
                 <div class="experienceItemContainer uk-grid" uk-grid="">
+                    <div class="uk-width-auto uk-first-column">
+                        <a target="_blank" class="uk-border-circle uk-icon-button" uk-icon="code"></a></div>
+                    <div class="experienceItemContent uk-width-expand">
+                        <h3>Notas Inter Group LLC</h3><span>Feb. 2020 - Present</span>
+                        <h5 class="uk-h5 equal-margin">Software Engineer</h5>
+                        <p>
+                            Responsible for the development of desktop applications as needed to support the company's needs.
+                            <br>Worked on the development of a Desktop application for an international company to support their 
+                            <br>daily inventory, currency exchange, sales, etc.
+                        </p>
+                    </div>
+                </div>
+                <!--<div class="experienceItemContainer uk-grid" uk-grid="">
                     <div class="uk-width-auto uk-first-column"><img class="experienceIcon"
                             src="/img/fullsailuniversity-logo.png"></div>
                     <div class="experienceItemContent uk-width-expand">
@@ -294,9 +366,9 @@
                             Computer Networks, Machine Intelligence Systems, Software Integration.
                         </p>
                     </div>
-                </div>
+                </div> -->
 
-                <div class="experienceItemContainer uk-grid" uk-grid="">
+                <!--<div class="experienceItemContainer uk-grid" uk-grid="">
                     <div class="uk-width-auto uk-first-column"><img class="experienceIcon"
                             src="/img/fullsailuniversity-logo.png"></div>
                     <div class="experienceItemContent uk-width-expand">
@@ -311,10 +383,10 @@
                             Programming Language, Team Collaboration, Creative Presentation.
                         </p>
                     </div>
-                </div>
+                </div> -->
 
 
-                <div class="experienceItemContainer uk-grid" uk-grid="">
+                <!--<div class="experienceItemContainer uk-grid" uk-grid="">
                     <div class="uk-width-auto uk-first-column"><img class="experienceIcon" src="tasks/tasks_github_icon.png">
                     </div>
                     <div class="experienceItemContent uk-width-expand">
@@ -325,9 +397,9 @@
                             This project is for focusing on modern android frameworks/libraries like Flow, Live Data, Coroutines, Hilt, Data Store, Room, etc.
                         </p>
                     </div>
-                </div>
+                </div> -->
 
-                <div class="experienceItemContainer uk-grid" uk-grid="">
+                <!--<div class="experienceItemContainer uk-grid" uk-grid="">
                     <div class="uk-width-auto uk-first-column"><img class="experienceIcon" src="/img/flixiago_logo.png">
                     </div>
                     <div class="experienceItemContent uk-width-expand">
@@ -340,9 +412,9 @@
                             Java. Alsom utilizing the best practices, libraries and tools.
                         </p>
                     </div>
-                </div>
+                </div> -->
 
-                <div class="experienceItemContainer uk-grid" uk-grid="">
+                <!--<div class="experienceItemContainer uk-grid" uk-grid="">
                     <div class="uk-width-auto uk-first-column"><img class="experienceIcon" src="newsday/NewsDay_Logo_Circle.png">
                     </div>
                     <div class="experienceItemContent uk-width-expand">
@@ -352,7 +424,7 @@
                             Newsday is a news application that consumes the News API where users can discover and read articles.
                         </p>
                     </div>
-                </div>
+                </div> -->
 
             </dl>
         </div>
@@ -372,27 +444,25 @@
             <dl id="skillsDescList" class="uk-description-list uk-description-list-divider">
 
                 <dt>Programming Languages</dt>
-                <dd>Objective-C, Swift, Java, Kotlin, C#</dd>
+                <dd>Objective-C, Swift, Java, Kotlin, C#.</dd>
 
                 <dt>Libraries &amp; Frameworks</dt>
-                <dd>UIKit/Cocoa, Core Bluetooth, Google Maps SDK, Multipeer Connectivity,
-                    Alamofire, Kingfisher, Retrofit, Glide, <br>Object Mapper, Material Design, URL Session,
-                    Flow, Data Store, View Model, Data Binding
+                <dd>UIKit/Cocoa, Core Bluetooth, Google Maps SDK, Multipeer Connectivity, Watch Connectivity,
+                    Alamofire, Kingfisher, URLSession, Combine, Retrofit, Glide, Coil, Object Mapper, Flow, Live Data,
+                    Data Store, View Model, Data Binding, Hilt, Material Design.
                 </dd>
 
                 <dt>Tools &amp; Platforms</dt>
-                <dd>Git, Android, Visual Studio, Windows Forms, iOS, macOs, watchOS, tvOS, Linux, TMDb API, News API,
-                    Riot Games API</dd>
+                <dd>Git, Android, Visual Studio, Windows Forms, iOS, macOs, watchOS, tvOS, TMDb API, News API, Riot Games API.</dd>
 
                 <dt>Databases</dt>
-                <dd>MySQL, SQLite, Firebase (Cloud Firestore/Cloud Storage), Room, Core Data, Realm</dd>
+                <dd>MySQL, SQLite, Firebase (Cloud Firestore/Cloud Storage), Room, Core Data, Realm.</dd>
 
                 <dt>Design</dt>
-                <dd>Adobe XD, Sketch, Figma</dd>
+                <dd>Adobe XD, Sketch, Figma.</dd>
 
                 <dt>Other</dt>
-                <dd>Reverse engineering, Data Structures &amp; Algorithms, UI &amp; Unit Testing, Micro
-                    Controllers/Arduino, <br>Data Visualization &amp; Modeling, Machine Learning
+                <dd>UI &amp; Unit Testing.
                 </dd>
 
             </dl>
