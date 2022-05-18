@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "norbertotaveras.github.io",
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "norbertotaveras.github.io"
+	}
+}
