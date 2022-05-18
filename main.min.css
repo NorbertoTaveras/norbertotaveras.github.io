@@ -4051,7 +4051,7 @@ ul.uk-nav-sub {
     }
 }
 
-.uk-offcanvas-flip . {
+.uk-offcanvas-flip {
     left: auto;
     right: -270px
 }
@@ -5099,7 +5099,7 @@ ul.uk-nav-sub {
     .uk-child-width-auto\@s>* {
         width: auto
     }
-    .uk-child-width-expand\@s>: not([class*='uk-width']) {
+    .uk-child-width-expand\@s>:not([class*='uk-width']) {
         flex: 1;
         min-width: 1px
     }
@@ -5127,7 +5127,7 @@ ul.uk-nav-sub {
     .uk-child-width-auto\@m>* {
         width: auto
     }
-    .uk-child-width-expand\@m>: not([class*='uk-width']) {
+    .uk-child-width-expand\@m>:not([class*='uk-width']) {
         flex: 1;
         min-width: 1px
     }
@@ -5155,7 +5155,7 @@ ul.uk-nav-sub {
     .uk-child-width-auto\@l>* {
         width: auto
     }
-    .uk-child-width-expand\@l>: not([class*='uk-width']) {
+    .uk-child-width-expand\@l>:not([class*='uk-width']) {
         flex: 1;
         min-width: 1px
     }
@@ -5183,7 +5183,7 @@ ul.uk-nav-sub {
     .uk-child-width-auto\@xl>* {
         width: auto
     }
-    .uk-child-width-expand\@xl>: not([class*='uk-width']) {
+    .uk-child-width-expand\@xl>:not([class*='uk-width']) {
         flex: 1;
         min-width: 1px
     }
