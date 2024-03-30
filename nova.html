@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="shortcut icon" type="image/png" href="img\nt_favicon_32x32_rounded.png">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <title>Projects | Nova</title>
+    <!---->
+    <!--<script src="/uikit-3.6.22/js/uikit.min.js"></script>
+    <script src="/uikit-3.6.22/js/uikit-icons.min.js"></script>
+    <script src="jquery.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/handlebars@latest/dist/handlebars.js"></script>
+    <link rel="stylesheet" href="main.min.css">-->
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.0/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.0/dist/js/uikit-icons.min.js"></script>
+    <link rel="stylesheet" href="main.min.css">
+    <link rel="stylesheet" href="css">
+</head>
+
+<body data-new-gr-c-s-check-loaded="8.878.0" data-gr-ext-installed="">
+    <script id="projectPageTemplate" type="text/x-handlebars-template">
+    <img class="appIconRounded projectPageIcon" src="/content/projects/{{id}}/icon.png"/>
+    <h1 class="uk-heading-medium">{{name}}</h1>
+    <div class="uk-width-1-2@m">
+        {{#tag tags}}{{name}}{{/tag}}
+    </div>
+</script>
+    <div class="uk-container uk-margin" id="projectInfoContainer">
+        <ul class="uk-breadcrumb">
+            <li><a href="/#projects">Projects</a></li>
+            <!-- <li><a href=""></a></li> -->
+            <li><span id="breadcrumbActiveTitle">Nova</span></li>
+        </ul>
+        <img class="appIconRounded projectPageIcon" src="nova\news_weather_logo_rounded.png">
+        <h1 class="uk-heading-medium">Nova</h1>
+
+        <a target="_blank" href="https://github.com/NorbertoTaveras/android_nova" class="uk-icon-button" uk-icon="github"></a>
+
+        <div class="uk-width-1-2@m">
+            <p></p>
+            <div class="tags uk-margin">
+                <span class="uk-badge">Android</span>
+                                
+                <span class="uk-badge">Kotlin</span>
+                
+                <span class="uk-badge">Compose</span>
+                
+                <span class="uk-badge">Retrofit</span>
+
+                <span class="uk-badge">Hilt</span>
+
+                <span class="uk-badge">Coil</span>
+
+                <span class="uk-badge">DataStore</span>
+
+                <span class="uk-badge">Coroutines</span>
+            </div>
+        </div>
+        <p>Nova is a news and weather app, blending real-time updates and precise forecasts in a sleek, user-friendly interface. 
+            Get breaking news, tailored content, and local weather, all designed to keep you informed and ready for your day. With Nova, stay ahead with ease.</p>
+        <p></p>
+
+        <h2>Tech Stack & Open Source Libraries</h2>
+        <ul>
+            <li>Android API 24+</li>
+            <li>Kotlin</li>
+            <li>Jetpack
+                <ul>
+                    <li>Lifecycle</li>
+                    <li>Room Persistence</li>
+                    <li>View Model</li>
+                    <li>Data Store</li>
+                    <li>Flow</li>
+                    <li>Coroutines</li>
+                    <li>Compose</li>
+                    <li>Hilt</li>
+                </ul>
+            </li>
+            <li>Architecture
+                <ul>
+                    <li>MVVM</li>
+                    <li>MVI</li>
+                    <li>Usecases</li>
+                    <li>Repository Pattern</li>
+                    <li>Dependency Injection</li>
+                </ul>
+            </li>
+            <li><a href="https://m3.material.io/">Material 3</a></li>
+            <li><a href="https://github.com/square/retrofit">Retrofit</a></li>
+        </ul>
+
+        <h2>Screenshots</h2>
+
+        <div class="uk-position-relative uk-visible-toggle uk-light" tabindex="-1" uk-slideshow>
+
+            <ul class="uk-slideshow-items">
+                <li>
+                    <img src="nova/screenshot_1.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="nova/screenshot_2.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="nova/screenshot_3.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="nova/screenshot_4.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="nova/screenshot_5.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="nova/screenshot_6.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="nova/screenshot_7.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="nova/screenshot_8.png" alt="" uk-cover>
+                </li>
+            </ul>
+        
+            <a class="uk-position-center-left uk-position-small uk-hidden-hover" href uk-slidenav-previous uk-slideshow-item="previous"></a>
+            <a class="uk-position-center-right uk-position-small uk-hidden-hover" href uk-slidenav-next uk-slideshow-item="next"></a>
+        
+        </div>
+
+    </div>
+</body>
+
+</html>
