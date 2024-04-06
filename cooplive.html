@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="shortcut icon" type="image/png" href="img\nt_favicon_32x32_rounded.png">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <title>Projects | Co-op Live</title>
+
+    <!--<script src="/uikit-3.6.22/js/uikit.min.js"></script>
+    <script src="/uikit-3.6.22/js/uikit-icons.min.js"></script>
+    <script src="jquery.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/handlebars@latest/dist/handlebars.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.0/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.0/dist/js/uikit-icons.min.js"></script>
+    <link rel="stylesheet" href="main.min.css">
+    <link rel="stylesheet" href="css">
+</head>
+
+<body data-new-gr-c-s-check-loaded="8.878.0" data-gr-ext-installed="">
+    <script id="projectPageTemplate" type="text/x-handlebars-template">
+    <img class="appIconRounded projectPageIcon" src="/content/projects/{{id}}/icon.png"/>
+    <h1 class="uk-heading-medium">{{name}}</h1>
+    <div class="uk-width-1-2@m">
+        {{#tag tags}}{{name}}{{/tag}}
+    </div>
+</script>
+    <div class="uk-container uk-margin" id="projectInfoContainer">
+        <ul class="uk-breadcrumb">
+            <li><a href="/#projects">Projects</a></li>
+            <!-- <li><a href=""></a></li> -->
+            <li><span id="breadcrumbActiveTitle">Co-Op Live</span></li>
+        </ul>
+        <img class="appIconRounded projectPageIcon" src="cooplive\cooplivelogo.png">
+        <h1 class="uk-heading-medium">Co-Op Live</h1>
+
+        <a href="https://play.google.com/store/apps/details?id=com.venuetize.cooplive&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1">
+            <img alt="Get it on Google Play" style="width: 200px;" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png">
+        </a>
+        
+        <div class="uk-width-1-2@m">
+            <p></p>
+            <div class="tags uk-margin">                                
+                <span class="uk-badge">Android</span>
+                                
+                <span class="uk-badge">Kotlin</span>
+                
+                <span class="uk-badge">Compose</span>
+                
+                <span class="uk-badge">Retrofit</span>
+
+                <span class="uk-badge">Firebase</span>
+
+                <span class="uk-badge">Coil</span>
+
+                <span class="uk-badge">Airship</span>
+            </div>
+        </div>
+        <p>Access your tickets to Co-op Live and keep up to date with the latest news from the UK’s largest entertainment arena.
+            Find out more information on how get here, what to see and do inside Co-op Live, and keep up to date with on the day event and venue information.
+            The Co-op Live app acts as your ticket, and your pre- and post-event companion.</p>
+        <p></p>
+
+        <h2>Tech Stack & Open Source Libraries</h2>
+        <ul>
+            <li>Android API 26+</li>
+            <li>Kotlin</li>
+            <li>Ticketmaster SDK</li>
+            <li>Jetpack
+                <ul>
+                    <li>Compose</li>
+                </ul>
+            </li>
+            <li>Architecture
+                <ul>
+                    <li>MVVM/MVI</li>
+                    <li>Repository Pattern</li>
+                    <li>Usecases</li>
+                    <li>Dependency Injection</li>
+                </ul>
+            </li>
+            <li><a href="https://square.github.io/retrofit/">Retrofit</a></li>
+            <li><a href="https://coil-kt.github.io/coil/compose/">Coil</a></li>
+        </ul>
+
+        <h2>Screenshots</h2>
+
+        <div class="uk-position-relative uk-visible-toggle uk-light" tabindex="-1" uk-slideshow>
+
+            <ul class="uk-slideshow-items">
+                <li>
+                    <img src="cooplive\screenshot_1.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_2.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_3.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_4.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_5.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_6.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_7.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_8.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_9.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_10.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_11.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_12.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_13.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_14.png" alt="" uk-cover>
+                </li>
+
+                <li>
+                    <img src="cooplive\screenshot_15.png" alt="" uk-cover>
+                </li>
+            </ul>
+        
+            <a class="uk-position-center-left uk-position-small uk-hidden-hover" href uk-slidenav-previous uk-slideshow-item="previous"></a>
+            <a class="uk-position-center-right uk-position-small uk-hidden-hover" href uk-slidenav-next uk-slideshow-item="next"></a>
+        
+        </div>
+
+        
+    </div>
+</body>
+
+</html>
