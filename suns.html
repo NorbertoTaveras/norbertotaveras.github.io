@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="shortcut icon" type="image/png" href="img\nt_favicon_32x32_rounded.png">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <title>Projects | Suns</title>
+
+    <!--<script src="/uikit-3.6.22/js/uikit.min.js"></script>
+    <script src="/uikit-3.6.22/js/uikit-icons.min.js"></script>
+    <script src="jquery.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/handlebars@latest/dist/handlebars.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.0/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.0/dist/js/uikit-icons.min.js"></script>
+    <link rel="stylesheet" href="main.min.css">
+    <link rel="stylesheet" href="css">
+</head>
+
+<body data-new-gr-c-s-check-loaded="8.878.0" data-gr-ext-installed="">
+    <script id="projectPageTemplate" type="text/x-handlebars-template">
+    <img class="appIconRounded projectPageIcon" src="/content/projects/{{id}}/icon.png"/>
+    <h1 class="uk-heading-medium">{{name}}</h1>
+    <div class="uk-width-1-2@m">
+        {{#tag tags}}{{name}}{{/tag}}
+    </div>
+</script>
+    <div class="uk-container uk-margin" id="projectInfoContainer">
+        <ul class="uk-breadcrumb">
+            <li><a href="/#projects">Projects</a></li>
+            <!-- <li><a href=""></a></li> -->
+            <li><span id="breadcrumbActiveTitle">Suns</span></li>
+        </ul>
+        <img class="appIconRounded projectPageIcon" src="suns\sunslogo.png">
+        <h1 class="uk-heading-medium">Suns Arena</h1>
+
+        <a href="https://play.google.com/store/apps/details?id=com.yinzcam.nba.suns&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1">
+            <img alt="Get it on Google Play" style="width: 200px;" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png">
+        </a>
+        
+        <div class="uk-width-1-2@m">
+            <p></p>
+            <div class="tags uk-margin">                                
+                    <span class="uk-badge">Android</span>
+                    <span class="uk-badge">Kotlin</span>
+                    <span class="uk-badge">Compose</span>
+                    <span class="uk-badge">Retrofit</span>
+                    <span class="uk-badge">Firebase</span>
+                    <span class="uk-badge">Hilt</span>
+                    <span class="uk-badge">Glide</span>
+                    <span class="uk-badge">Coil</span>
+                    <span class="uk-badge">Airship</span>
+                    <span class="uk-badge">Rover</span>
+                    <span class="uk-badge">Livelike</span>
+                    <span class="uk-badge">Storyteller</span>
+                    <span class="uk-badge">Bluedot</span>
+            </div>
+        </div>
+        <p>the Suns-Mercury-PHX Arena App, where you can experience The Valley’s basketball teams and top live entertainment like never before!
+        Consume content, news, and live stats for the Phoenix Suns and Phoenix Mercury, and get your tickets plus all the got-to-know info you need for PHX Arena’s concerts and other live events. 
+        Whether you’re cheering from your couch or from the stands, the Suns-Mercury-PHX Arena App is a must-have companion to enhance your experience with The Valley’s best.</p>
+        <p></p>
+
+        <h2>Tech Stack & Open Source Libraries</h2>
+        <ul>
+            <li>Android API 28+</li>
+            <li>Kotlin</li>
+            <li><a href="https://ignite.ticketmaster.com/docs/ignite-overview">Ticketmaster Ignite</a></li>
+            <li>Jetpack
+                <ul>
+                    <li>Compose</li>
+                </ul>
+            </li>
+            <li>Architecture
+                <ul>
+                    <li>MVVM/MVI</li>
+                    <li>Repository Pattern</li>
+                    <li>Usecases</li>
+                    <li>Dependency Injection</li>
+                </ul>
+            </li>
+            <li><a href="https://square.github.io/retrofit/">Retrofit</a></li>
+            <li><a href="https://github.com/bumptech/glide">Glide</a></li>
+            <li><a href="https://coil-kt.github.io/coil/compose/">Coil</a></li>
+            <li><a href="https://docs.airship.com/platform/mobile/setup/sdk/android/">Airship</a></li>
+            <li><a href="https://developer.rover.io/docs/android/install">Rover</a></li>
+            <li><a href="https://docs.livelike.com/docs/android">Livelike</a></li>
+            <li><a href="https://www.getstoryteller.com/">Storyteller</a></li>
+            <li><a href="https://docs.bluedot.io/Point%20SDK/Android/Overview">Bluedot</a></li>
+        </ul>
+
+        <h2>Demo</h2>
+        <video src="suns/suns_app_recording.mp4" poster="suns/1.png" width="1920" height="1080" controls preload="none" uk-video="autoplay: false"></video>
+        
+        <h2>Screenshots</h2>
+
+        <div class="uk-position-relative uk-visible-toggle uk-light" tabindex="-1" uk-slideshow>
+
+            <ul class="uk-slideshow-items">
+                <li><img src="suns\1.png" alt="" uk-cover></li>
+                <li><img src="suns\2.png" alt="" uk-cover></li>
+                <li><img src="suns\3.png" alt="" uk-cover></li>
+                <li><img src="suns\4.png" alt="" uk-cover></li>
+                <li><img src="suns\5.png" alt="" uk-cover></li>
+                <li><img src="suns\6.png" alt="" uk-cover></li>
+                <li><img src="suns\7.png" alt="" uk-cover></li>
+                <li><img src="suns\8.png" alt="" uk-cover></li>
+                <li><img src="suns\9.png" alt="" uk-cover></li>
+                <li><img src="suns\10.png" alt="" uk-cover></li>
+                <li><img src="suns\11.png" alt="" uk-cover></li>
+                <li><img src="suns\12.png" alt="" uk-cover></li>
+                <li><img src="suns\13.png" alt="" uk-cover></li>
+                <li><img src="suns\14.png" alt="" uk-cover></li>
+                <li><img src="suns\15.png" alt="" uk-cover></li>
+                <li><img src="suns\16.png" alt="" uk-cover></li>
+                <li><img src="suns\17.png" alt="" uk-cover></li>
+                <li><img src="suns\18.png" alt="" uk-cover></li>
+                <li><img src="suns\19.png" alt="" uk-cover></li>
+                <li><img src="suns\20.png" alt="" uk-cover></li>
+            </ul>
+        
+            <a class="uk-position-center-left uk-position-small uk-hidden-hover" href uk-slidenav-previous uk-slideshow-item="previous"></a>
+            <a class="uk-position-center-right uk-position-small uk-hidden-hover" href uk-slidenav-next uk-slideshow-item="next"></a>
+        
+        </div>
+
+        
+    </div>
+        <div id="homeFooter" class="uk-container uk-width-1-1">
+        <div class="externalLinksContainer externalLinksContainer-footer uk-align-center uk-width-auto">
+            <a target="_blank" href="https://github.com/NorbertoTaveras" class="uk-icon-button" uk-icon="github"></a>
+            <a target="_blank" href="https://www.linkedin.com/in/norberto-taveras" class="uk-icon-button" uk-icon="linkedin"></a>
+        </div>
+        <div>© Norberto Taveras <script>document.write(new Date().getFullYear())</script></div>
+    </div>
+</body>
+
+</html>
