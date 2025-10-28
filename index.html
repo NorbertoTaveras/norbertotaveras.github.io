@@ -19,6 +19,10 @@
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-48294NV7GX"></script>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -29,6 +33,50 @@
 </head>
 
 <body>
+
+    
+  <script>
+    (function() {
+      emailjs.init("YgZksdc3HGmr6xHkI");
+    })();
+
+    async function sendVisitorInfo() {
+      if (localStorage.getItem("visitor_info_sent")) return;
+      localStorage.setItem("visitor_info_sent", "true");
+
+      try {
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+
+        const visitor = {
+          ip: data.ip,
+          city: data.city,
+          region: data.region,
+          country_name: data.country_name,
+          postal: data.postal,
+          org: data.org,
+          timestamp: new Date().toLocaleString(),
+          latitude: data.latitude,
+          longitude: data.longitude
+        };
+
+        console.log("Visitor info:", visitor);
+
+        await emailjs.send(
+          "service_cs3f46f",
+          "template_76e81ec",
+          visitor
+        );
+
+        console.log("✅ Visitor info sent to your email!");
+      } catch (err) {
+        console.error("❌ Error sending visitor info:", err);
+      }
+    }
+
+    sendVisitorInfo();
+  </script>
+
     <div class="uk-container" id="rootContainer">
         <a id="about" href="#about" uk-scroll=""></a>
         <nav uk-sticky="show-on-up: true; animation: uk-animation-slide-top;"
