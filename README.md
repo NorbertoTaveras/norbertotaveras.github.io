@@ -1,37 +1,27 @@
-## Welcome to GitHub Pages
+# Norberto Taveras Portfolio
 
-You can use the [editor on GitHub](https://github.com/NorbertoTaveras/testpage.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+A static, multi-page portfolio built with React, TypeScript, Vite, Tailwind CSS, React Router, Motion, and Lucide icons.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## Local development
 
-### Markdown
-
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
-
-```markdown
-Syntax highlighted code block
-
-# Header 1
-## Header 2
-### Header 3
-
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
+```bash
+npm install
+npm run dev
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+## Quality checks
 
-### Jekyll Themes
+```bash
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+```
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/NorbertoTaveras/testpage.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+The production build generates route-specific HTML entry points for GitHub Pages, a custom `404.html`, and `sitemap.xml` in `dist`.
 
-### Support or Contact
+## Deployment
 
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+Pushes to `master` run the GitHub Pages workflow in `.github/workflows/deploy-pages.yml`. The workflow validates and deploys the generated `dist` directory.
+
+Legacy portfolio files remain in the repository for historical reference but are not imported into the new Vite application.

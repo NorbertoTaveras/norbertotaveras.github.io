@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://norbertotaveras.github.io/sitemap.xml
