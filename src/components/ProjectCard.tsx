@@ -1,9 +1,10 @@
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import type { Project } from '../types/content';
 import { SkillChip } from './SkillChip';
 
 export function ProjectCard({ project, catalog = false }: { project: Project; catalog?: boolean }) {
+  const location = useLocation();
   const description = catalog ? project.catalogDescription ?? project.description : project.description;
   const technologies = catalog ? project.catalogTechnologies ?? project.technologies : project.technologies;
   const visualLabel = catalog ? project.catalogVisualLabel ?? project.visualLabel : project.visualLabel;
@@ -67,7 +68,7 @@ export function ProjectCard({ project, catalog = false }: { project: Project; ca
           ))}
         </div>
         <div className={catalog || project.storeUrl ? 'flex items-center justify-between gap-4 border-t border-white/[0.08] pt-4' : ''}>
-          <Link className="flex shrink-0 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-primary group-hover:text-foreground" to={`/work/${project.slug}`}>
+          <Link className="flex shrink-0 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-primary group-hover:text-foreground" state={{ from: location.pathname }} to={`/work/${project.slug}`}>
             {catalog && project.detail.kind === 'case-study' ? 'View Case Study' : 'View Project'}
             <ArrowRight aria-hidden="true" className="ml-1.5 size-3.5" />
           </Link>

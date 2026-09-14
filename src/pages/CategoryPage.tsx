@@ -1,6 +1,5 @@
 import { AnimatedPage } from '../components/AnimatedPage';
 import { BackLink } from '../components/BackLink';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageContainer } from '../components/PageContainer';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
@@ -10,20 +9,17 @@ import { ProjectCard } from '../components/ProjectCard';
 import { projectsByCategory } from '../data/projects';
 import type { ProjectCategory } from '../types/content';
 
-const pageContent: Record<ProjectCategory, { title: string; breadcrumb: string; description: string }> = {
+const pageContent: Record<ProjectCategory, { title: string; description: string }> = {
   professional: {
     title: 'Professional Work',
-    breadcrumb: 'Professional Work',
     description: "Production Android applications, platforms, and mobile systems I've helped build and evolve.",
   },
   personal: {
     title: 'Personal Projects',
-    breadcrumb: 'Personal Projects',
     description: 'Explorations in mobile tech, UI experiments, and utility apps built during nights and weekends.',
   },
   'open-source': {
     title: 'Open Source',
-    breadcrumb: 'Open Source & Libraries',
     description: 'Libraries, SDKs, and contributions to the broader Android developer ecosystem.',
   },
 };
@@ -38,8 +34,7 @@ export function CategoryPage({ category }: { category: ProjectCategory }) {
       <PageMeta path={path} />
       <PageContainer className="space-y-16">
         <div className="max-w-2xl">
-          <BackLink to="/work">Back to Work</BackLink>
-          <Breadcrumbs items={[{ label: 'Work', to: '/work' }, { label: content.breadcrumb }]} />
+          <BackLink className="mb-8" to="/work">Back to Work</BackLink>
           <PageHeader className="" description={content.description} title={content.title} />
         </div>
         {category === 'open-source' ? (

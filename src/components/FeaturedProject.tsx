@@ -1,5 +1,5 @@
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import type { Project } from '../types/content';
 import { SkillChip } from './SkillChip';
 
@@ -53,6 +53,9 @@ function ProjectArtwork({ project }: { project: Project }) {
 }
 
 export function FeaturedProject({ project, reverse = false, compact = false }: FeaturedProjectProps) {
+  const location = useLocation();
+  const detailState = { from: location.pathname };
+
   if (compact) {
     const description = project.homeDescription ?? project.description;
     const technologies = project.homeTechnologies ?? project.technologies.slice(0, 3);
@@ -69,7 +72,7 @@ export function FeaturedProject({ project, reverse = false, compact = false }: F
             {technologies.map((technology) => <SkillChip key={technology}>{technology}</SkillChip>)}
           </div>
           <div className="flex items-center justify-between gap-4">
-            <Link className="inline-flex items-center text-sm font-semibold text-foreground transition-colors group-hover:text-primary" to={`/work/${project.slug}`}>
+            <Link className="inline-flex items-center text-sm font-semibold text-foreground transition-colors group-hover:text-primary" state={detailState} to={`/work/${project.slug}`}>
               View Case Study <ArrowRight aria-hidden="true" className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
             </Link>
             {project.storeUrl ? (
@@ -90,7 +93,7 @@ export function FeaturedProject({ project, reverse = false, compact = false }: F
   }
 
   return (
-    <Link className="group grid gap-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.02] transition-colors hover:border-primary/30 md:grid-cols-2" to={`/work/${project.slug}`}>
+    <Link className="group grid gap-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.02] transition-colors hover:border-primary/30 md:grid-cols-2" state={detailState} to={`/work/${project.slug}`}>
       <div className={`relative aspect-[4/3] overflow-hidden border-b border-white/[0.08] bg-white/[0.02] md:aspect-auto md:border-b-0 md:border-r ${reverse ? 'md:order-last' : ''}`}>
         <div className={`absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${reverse ? 'bg-gradient-to-bl' : ''}`} />
         <ProjectArtwork project={project} />

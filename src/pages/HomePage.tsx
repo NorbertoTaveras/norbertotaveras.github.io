@@ -18,7 +18,7 @@ export function HomePage() {
     <AnimatedPage>
       <PageMeta path="/" />
       <PageContainer className="space-y-32">
-        <section className="pt-10 md:pt-20" aria-labelledby="home-title">
+        <section aria-labelledby="home-title">
           <motion.div
             animate={{ opacity: 1, y: 0 }}
             className="max-w-4xl"
@@ -27,7 +27,7 @@ export function HomePage() {
           >
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-sm text-muted-foreground">
               <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-primary" />
-              Available for new opportunities
+              Senior Android Engineer · Miami, FL
             </div>
             <h1 className="hero-title mb-8 bg-gradient-to-b from-white to-white/70 bg-clip-text text-5xl font-bold leading-[1.1] tracking-tighter text-transparent md:text-7xl" id="home-title">
               Senior Android Engineer building scalable mobile experiences used by millions.
@@ -105,7 +105,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.08] py-20 text-center" aria-labelledby="home-cta">
+        <section className="border-t border-white/[0.08] pt-20 text-center" aria-labelledby="home-cta">
           <div>
             <h2 className="mb-6 text-3xl font-bold tracking-tight" id="home-cta">
               Ready to build something great?

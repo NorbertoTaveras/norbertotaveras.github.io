@@ -1,36 +1,15 @@
 import { Navigate, useParams } from 'react-router-dom';
-import type { ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { AnimatedPage } from '../components/AnimatedPage';
-import { BackLink } from '../components/BackLink';
-import { Breadcrumbs } from '../components/Breadcrumbs';
+import { DetailBackLink } from '../components/DetailBackLink';
 import { MetricCard } from '../components/MetricCard';
 import { PageContainer } from '../components/PageContainer';
 import { PageMeta } from '../components/PageMeta';
 import { ProjectVisual } from '../components/ProjectVisual';
 import { SkillChip } from '../components/SkillChip';
 import { projectBySlug } from '../data/projects';
-import type { ProjectCategory } from '../types/content';
 
-const categoryContext: Record<ProjectCategory, { label: string; to: string; back: string }> = {
-  professional: {
-    label: 'Professional Work',
-    to: '/work/professional',
-    back: 'Back to Professional Work',
-  },
-  personal: {
-    label: 'Personal Projects',
-    to: '/work/personal',
-    back: 'Back to Personal Projects',
-  },
-  'open-source': {
-    label: 'Open Source & Libraries',
-    to: '/work/open-source',
-    back: 'Back to Open Source & Libraries',
-  },
-};
-
-function CaseStudy({ project, navigation }: { project: NonNullable<ReturnType<typeof projectBySlug>>; navigation: ReactNode }) {
+function CaseStudy({ project }: { project: NonNullable<ReturnType<typeof projectBySlug>> }) {
   if (project.detail.kind !== 'case-study') return null;
   const detail = project.detail;
   const metadata = [
@@ -42,25 +21,27 @@ function CaseStudy({ project, navigation }: { project: NonNullable<ReturnType<ty
 
   return (
     <>
-      <header className="space-y-8">
-        <div>{navigation}</div>
-        <p className="eyebrow">{project.type}</p>
-        <h1 className="text-4xl font-bold leading-tight tracking-tighter md:text-6xl">{detail.title}</h1>
-        <p className="text-xl leading-relaxed text-muted-foreground">{detail.summary}</p>
-        {project.storeUrl ? (
-          <a className="button-secondary" href={project.storeUrl} rel="noreferrer" target="_blank">
-            View on Google Play <ExternalLink aria-hidden="true" className="size-4" />
-          </a>
-        ) : null}
-        <dl className="grid grid-cols-2 gap-6 border-y border-white/[0.08] py-6 text-sm md:grid-cols-4">
-          {metadata.map(([label, value]) => (
-            <div key={label}>
-              <dt className="mb-1 font-mono text-xs uppercase tracking-wider text-muted-foreground">{label}</dt>
-              <dd className="font-medium">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        {project.artwork ? <ProjectVisual project={project} /> : null}
+      <header>
+        <DetailBackLink />
+        <div className="space-y-8">
+          <p className="eyebrow">{project.type}</p>
+          <h1 className="text-4xl font-bold leading-tight tracking-tighter md:text-6xl">{detail.title}</h1>
+          <p className="text-xl leading-relaxed text-muted-foreground">{detail.summary}</p>
+          {project.storeUrl ? (
+            <a className="button-secondary" href={project.storeUrl} rel="noreferrer" target="_blank">
+              View on Google Play <ExternalLink aria-hidden="true" className="size-4" />
+            </a>
+          ) : null}
+          <dl className="grid grid-cols-2 gap-6 border-y border-white/[0.08] py-6 text-sm md:grid-cols-4">
+            {metadata.map(([label, value]) => (
+              <div key={label}>
+                <dt className="mb-1 font-mono text-xs uppercase tracking-wider text-muted-foreground">{label}</dt>
+                <dd className="font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {project.artwork ? <ProjectVisual project={project} /> : null}
+        </div>
       </header>
 
       <div className="case-study">
@@ -139,6 +120,7 @@ function SummaryDetail({ project }: { project: NonNullable<ReturnType<typeof pro
     <>
       <header className="grid gap-10 pb-20 pt-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
         <div>
+          <DetailBackLink />
           <p className="eyebrow mb-5">{project.type}</p>
           <h1 className="mb-6 break-words text-5xl font-semibold tracking-[-0.055em] text-white sm:text-6xl">{project.title}</h1>
           <p className="mb-4 max-w-2xl text-lg leading-8 text-muted-foreground">{detail.overview}</p>
@@ -150,6 +132,18 @@ function SummaryDetail({ project }: { project: NonNullable<ReturnType<typeof pro
             <a className="button-secondary mt-8" href={project.storeUrl} rel="noreferrer" target="_blank">
               View on Google Play <ExternalLink aria-hidden="true" className="size-4" />
             </a>
+          ) : null}
+          {project.repositoryUrl ? (
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a className="button-secondary" href={project.repositoryUrl} rel="noreferrer" target="_blank">
+                View on GitHub <ExternalLink aria-hidden="true" className="size-4" />
+              </a>
+              {project.documentationUrl ? (
+                <a className="button-secondary" href={project.documentationUrl} rel="noreferrer" target="_blank">
+                  Documentation <ExternalLink aria-hidden="true" className="size-4" />
+                </a>
+              ) : null}
+            </div>
           ) : null}
         </div>
         <ProjectVisual project={project} />
@@ -189,31 +183,14 @@ export function ProjectDetailPage() {
 
   if (!project) return <Navigate replace to="/not-found" />;
 
-  const context = categoryContext[project.category];
-  const navigation = (
-    <>
-      <BackLink to={context.to}>{context.back}</BackLink>
-      <Breadcrumbs
-        className={project.detail.kind === 'case-study' ? '' : undefined}
-        items={[
-          { label: 'Work', to: '/work' },
-          { label: context.label, to: context.to },
-          { label: project.title },
-        ]}
-      />
-    </>
-  );
   return (
     <AnimatedPage>
       <PageMeta description={project.description} path={`/work/${project.slug}`} title={`${project.title} | Norberto Taveras`} type="article" />
       <PageContainer className={project.detail.kind === 'case-study' ? 'mx-auto max-w-3xl space-y-16 pb-10' : 'space-y-8'}>
         {project.detail.kind === 'case-study' ? (
-          <CaseStudy navigation={navigation} project={project} />
+          <CaseStudy project={project} />
         ) : (
-          <>
-            <div>{navigation}</div>
-            <SummaryDetail project={project} />
-          </>
+          <SummaryDetail project={project} />
         )}
       </PageContainer>
     </AnimatedPage>

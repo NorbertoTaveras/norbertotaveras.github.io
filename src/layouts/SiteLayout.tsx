@@ -1,23 +1,26 @@
 import { useLayoutEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { CompactHeader } from '../components/CompactHeader';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
+import { headerVariantForPath } from '../data/site';
 
 export function SiteLayout() {
-  const { pathname } = useLocation();
+  const location = useLocation();
   const reduceMotion = useReducedMotion();
+  const headerVariant = headerVariantForPath(location.pathname);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [location.pathname]);
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-background font-sans text-foreground selection:bg-primary/30 selection:text-primary">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 flex justify-center">
         <div className="-top-[400px] size-[800px] rounded-full bg-primary/5 opacity-50 blur-[120px]" />
       </div>
-      <Header />
+      {headerVariant === 'compact' ? <CompactHeader /> : <Header />}
       <div className="relative z-10 flex flex-grow flex-col">
         <motion.main
           animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}

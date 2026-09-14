@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from '../App';
@@ -28,16 +28,69 @@ describe('portfolio routing', () => {
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
   });
 
-  it('keeps Work active for descendant routes', () => {
-    renderRoute('/work/fintech-app');
+  it('keeps Work active on the Work landing page', () => {
+    renderRoute('/work');
     const workLinks = screen.getAllByRole('link', { name: 'Work' });
     expect(workLinks.some((link) => link.getAttribute('aria-current') === 'page')).toBe(true);
   });
 
-  it('renders category-aware project navigation', () => {
-    renderRoute('/work/sideapp-01');
-    expect(screen.getByRole('link', { name: 'Back to Personal Projects' })).toHaveAttribute('href', '/work/personal');
-    expect(screen.getByLabelText('Breadcrumb')).toHaveTextContent('Personal Projects');
+  it.each(['/', '/work', '/experience', '/about', '/contact'])('keeps the full navigation on primary page %s', (path) => {
+    renderRoute(path);
+
+    expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open navigation menu' })).toBeInTheDocument();
+    expect(screen.queryByTestId('compact-header')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['/work/professional', 'Professional Work'],
+    ['/work/personal', 'Personal Projects'],
+    ['/work/open-source', 'Open Source'],
+  ])('uses compact navigation without redundant breadcrumbs on subsection %s', (path, title) => {
+    renderRoute(path);
+
+    const compactHeader = screen.getByTestId('compact-header');
+    expect(within(compactHeader).getByRole('link', { name: 'Norberto Taveras home' })).toBeInTheDocument();
+    expect(within(compactHeader).getByRole('link', { name: 'Open resume PDF' })).toHaveAttribute('href', '/resume.pdf');
+    expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Open navigation menu' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to Work' })).toHaveAttribute('href', '/work');
+    expect(screen.getByRole('link', { name: 'Back to Work' })).toHaveClass('mb-8');
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Breadcrumb' })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['/work/coop-live', 'Back to Professional Work', '/work/professional'],
+    ['/work/sideapp-01', 'Back to Personal Projects', '/work/personal'],
+    ['/work/compose-nav-transitions', 'Back to Open Source', '/work/open-source'],
+    ['/lab/future-experiment', 'Back to Lab', '/lab'],
+  ])('uses category-aware compact navigation on %s', (path, label, parent) => {
+    renderRoute(path);
+
+    const compactHeader = screen.getByTestId('compact-header');
+    expect(compactHeader).toBeInTheDocument();
+    expect(within(compactHeader).getByRole('link', { name: 'Norberto Taveras home' })).toBeInTheDocument();
+    expect(within(compactHeader).getByRole('link', { name: 'Open resume PDF' })).toHaveAttribute('href', '/resume.pdf');
+    expect(within(compactHeader).queryByRole('link', { name: label })).not.toBeInTheDocument();
+    expect(screen.getByTestId('detail-back-navigation')).toHaveClass('mb-8');
+    expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', parent);
+    expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Open navigation menu' })).not.toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Social links' })).toBeInTheDocument();
+  });
+
+  it('returns a featured case study to the Work page it was opened from', async () => {
+    const user = userEvent.setup();
+    renderRoute('/work');
+
+    await user.click(screen.getByRole('link', { name: /Co-op Live.*Read Case Study/i }));
+    const backLink = screen.getByRole('link', { name: 'Back to Work' });
+    expect(backLink).toHaveAttribute('href', '/work');
+
+    await user.click(backLink);
+    expect(screen.getByRole('heading', { level: 1, name: 'Work' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument();
   });
 
   it('renders Co-op Live as a full case study', () => {
@@ -65,6 +118,38 @@ describe('portfolio routing', () => {
       'href',
       'https://play.google.com/store/apps/details?hl=en_US&id=com.yinzcam.nba.suns',
     );
+  });
+
+  it('shows year-only role ranges on the Experience page', () => {
+    renderRoute('/experience');
+
+    expect(screen.getByText('2022 - Present')).toBeInTheDocument();
+    expect(screen.getByText('2019 - 2022')).toBeInTheDocument();
+    expect(screen.queryByText('Jul. 2022 - Present')).not.toBeInTheDocument();
+    expect(screen.queryByText('Aug. 2019 - Jul. 2022')).not.toBeInTheDocument();
+  });
+
+  it('uses the supplied NT logo on the About page', () => {
+    renderRoute('/about');
+
+    expect(screen.getByRole('img', { name: 'NT monogram logo for Norberto Taveras' })).toHaveAttribute(
+      'src',
+      '/nt-logo-rounded.png',
+    );
+    expect(screen.queryByText('Image Placeholder')).not.toBeInTheDocument();
+  });
+
+  it('shows the updated About-page infrastructure tooling', () => {
+    renderRoute('/about');
+    const infrastructureGroup = screen.getByRole('heading', { name: 'Infrastructure & CI/CD' }).parentElement;
+    expect(infrastructureGroup).not.toBeNull();
+
+    expect(within(infrastructureGroup!).getByText('Azure DevOps')).toBeInTheDocument();
+    expect(within(infrastructureGroup!).getByText('Sonatype Nexus')).toBeInTheDocument();
+    expect(within(infrastructureGroup!).getByText('Jenkins')).toBeInTheDocument();
+    expect(within(infrastructureGroup!).queryByText('Detekt')).not.toBeInTheDocument();
+    expect(within(infrastructureGroup!).queryByText('JUnit')).not.toBeInTheDocument();
+    expect(within(infrastructureGroup!).queryByText('Espresso')).not.toBeInTheDocument();
   });
 
   it('renders NotFound for unknown project slugs', async () => {
@@ -162,6 +247,13 @@ describe('navigation and adaptable content', () => {
     );
   });
 
+  it('shows the role and location in the homepage status pill', () => {
+    renderRoute('/');
+
+    expect(screen.getByText('Senior Android Engineer · Miami, FL')).toBeInTheDocument();
+    expect(screen.queryByText('Available for new opportunities')).not.toBeInTheDocument();
+  });
+
   it('renders the supplied apps in More Professional Work', () => {
     renderRoute('/work');
 
@@ -204,6 +296,7 @@ describe('navigation and adaptable content', () => {
   it('features Lantern in Open Source & Libraries on the Work page', () => {
     renderRoute('/work');
 
+    expect(screen.getByRole('link', { name: 'View All Open Source' })).toHaveAttribute('href', '/work/open-source');
     expect(screen.getByRole('heading', { name: /lantern/i })).toBeInTheDocument();
     expect(screen.getByText('v0.2.0')).toBeInTheDocument();
     expect(screen.getByLabelText('Lantern stars')).toHaveTextContent('0');
@@ -212,6 +305,26 @@ describe('navigation and adaptable content', () => {
       'https://github.com/NorbertoTaveras/lantern',
     );
     expect(screen.queryByRole('heading', { name: /android-utils-ktx/i })).not.toBeInTheDocument();
+  });
+
+  it('features Lantern in the complete Open Source catalog', () => {
+    renderRoute('/work/open-source');
+
+    expect(screen.getByRole('heading', { level: 2, name: 'lantern' })).toBeInTheDocument();
+    expect(screen.getByText('A modular Android foundation SDK for common app infrastructure.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'View lantern documentation' })).toHaveAttribute(
+      'href',
+      'https://norbertotaveras.github.io/lantern/',
+    );
+    expect(screen.getByRole('link', { name: 'View lantern on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/NorbertoTaveras/lantern',
+    );
+    expect(screen.getByLabelText('lantern stars')).toHaveTextContent('0');
+    expect(screen.getByLabelText('lantern forks')).toHaveTextContent('0');
+    expect(screen.queryByRole('heading', { name: 'compose-nav-transitions' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'room-inspector' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'ktor-auth-bearer' })).not.toBeInTheDocument();
   });
 
   it('renders the additional production apps in the Professional Work catalog', () => {

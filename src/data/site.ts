@@ -70,7 +70,7 @@ export const expertise: ExpertiseGroup[] = [
   },
   {
     title: 'Infrastructure & CI/CD',
-    skills: ['JUnit', 'Espresso', 'Gradle', 'GitHub Actions', 'Fastlane', 'Baseline Profiles', 'Detekt'],
+    skills: ['Gradle', 'GitHub Actions', 'Fastlane', 'Baseline Profiles', 'Azure DevOps', 'Sonatype Nexus', 'Jenkins'],
   },
   {
     title: 'iOS Platform',
@@ -169,46 +169,55 @@ export const labExperiments: LabExperiment[] = [
 const staticPages: PageDefinition[] = [
   {
     path: '/',
+    header: 'full',
     title: 'Norberto Taveras — Senior Android Engineer',
     description: 'Senior Android Engineer building scalable mobile experiences used by millions.',
   },
   {
     path: '/work',
+    header: 'full',
     title: 'Work | Norberto Taveras',
     description: 'Professional projects, case studies, and complex engineering challenges solved at scale.',
   },
   {
     path: '/work/professional',
+    header: 'compact',
     title: 'Professional Work | Norberto Taveras',
     description: 'Production Android applications, platforms, and mobile systems built and evolved at scale.',
   },
   {
     path: '/work/personal',
+    header: 'compact',
     title: 'Personal Projects | Norberto Taveras',
     description: 'Explorations in mobile technology, UI experiments, and utility applications.',
   },
   {
     path: '/work/open-source',
+    header: 'compact',
     title: 'Open Source | Norberto Taveras',
     description: 'Libraries, SDKs, and contributions to the Android developer ecosystem.',
   },
   {
     path: '/experience',
+    header: 'full',
     title: 'Experience | Norberto Taveras',
     description: 'A professional journey focused on technical leadership and measurable impact.',
   },
   {
     path: '/about',
+    header: 'full',
     title: 'About | Norberto Taveras',
     description: 'Android architecture, performance, developer experience, and engineering philosophy.',
   },
   {
     path: '/lab',
+    header: 'compact',
     title: 'Lab | Norberto Taveras',
     description: 'Experiments with Kotlin Multiplatform, AI integrations, and emerging UI technology.',
   },
   {
     path: '/contact',
+    header: 'full',
     title: 'Contact | Norberto Taveras',
     description: 'Get in touch about Android engineering, mobile platforms, SDKs, and technical leadership.',
   },
@@ -218,6 +227,7 @@ export const pageDefinitions: PageDefinition[] = [
   ...staticPages,
   ...projects.map((project) => ({
     path: `/work/${project.slug}`,
+    header: 'compact' as const,
     title: `${project.title} | Norberto Taveras`,
     description: project.description,
   })),
@@ -225,3 +235,11 @@ export const pageDefinitions: PageDefinition[] = [
 
 export const pageDefinitionForPath = (path: string) =>
   pageDefinitions.find((page) => page.path === path);
+
+export function headerVariantForPath(path: string): 'full' | 'compact' {
+  const normalizedPath = path.length > 1 ? path.replace(/\/$/, '') : path;
+  const definition = pageDefinitionForPath(normalizedPath);
+  if (definition) return definition.header;
+
+  return normalizedPath.split('/').filter(Boolean).length > 1 ? 'compact' : 'full';
+}

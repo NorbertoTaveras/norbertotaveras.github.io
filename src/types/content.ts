@@ -72,6 +72,8 @@ export interface Project {
     height?: number;
   };
   storeUrl?: string;
+  repositoryUrl?: string;
+  documentationUrl?: string;
 }
 
 export interface ExperienceRole {
@@ -105,4 +107,5 @@ export interface PageDefinition {
   path: string;
   title: string;
   description: string;
+  header: 'full' | 'compact';
 }

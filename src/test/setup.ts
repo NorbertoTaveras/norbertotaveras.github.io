@@ -24,7 +24,7 @@ vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
   const url = String(input);
   const body = url.endsWith('/releases/latest')
     ? { tag_name: 'v0.2.0' }
-    : { stargazers_count: 0 };
+    : { stargazers_count: 0, forks_count: 0 };
 
   return {
     json: async () => body,

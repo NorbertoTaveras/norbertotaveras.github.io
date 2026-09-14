@@ -16,7 +16,9 @@ export function ExperienceEntry({ company, roles }: { company: string; roles: Ex
               {roleIndex > 0 ? <div className="absolute -top-6 inset-x-0 h-px bg-white/[0.05]" /> : null}
               <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                 <h4 className="text-xl font-semibold tracking-tight text-primary">{role.title}</h4>
-                <time className="rounded-full bg-white/[0.03] px-3 py-1 font-mono text-sm text-muted-foreground">{role.period}</time>
+                <time className="shrink-0 whitespace-nowrap rounded-full bg-white/[0.03] px-3 py-1 font-mono text-sm text-muted-foreground">
+                  {role.previewPeriod ?? role.period}
+                </time>
               </div>
               <ul className="mb-6 space-y-3">
                 {role.responsibilities.map((responsibility) => (

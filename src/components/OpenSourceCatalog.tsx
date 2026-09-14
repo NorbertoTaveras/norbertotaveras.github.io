@@ -1,19 +1,32 @@
 import { CodeXml, ExternalLink, GitBranch, Star } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useGitHubRepository } from '../hooks/useGitHubRepository';
 import type { Project } from '../types/content';
 import { SkillChip } from './SkillChip';
 
 function RepositoryStats({ project }: { project: Project }) {
   return (
     <div className="flex gap-4 font-mono text-sm text-muted-foreground">
-      <span className="flex items-center gap-1.5"><Star aria-hidden="true" className="size-4" /> {project.stars}</span>
-      <span className="flex items-center gap-1.5"><GitBranch aria-hidden="true" className="size-4" /> {project.forks}</span>
+      <span aria-label={`${project.title} stars`} className="flex items-center gap-1.5"><Star aria-hidden="true" className="size-4" /> {project.stars}</span>
+      <span aria-label={`${project.title} forks`} className="flex items-center gap-1.5"><GitBranch aria-hidden="true" className="size-4" /> {project.forks}</span>
     </div>
   );
 }
 
 export function OpenSourceCatalog({ projects }: { projects: Project[] }) {
-  const [featured, ...rest] = projects;
+  const location = useLocation();
+  const lantern = useGitHubRepository();
+  const resolvedProjects = projects.map((project) => (
+    project.slug === 'lantern'
+      ? {
+          ...project,
+          version: lantern.version,
+          stars: lantern.stars.toLocaleString(),
+          forks: lantern.forks.toLocaleString(),
+        }
+      : project
+  ));
+  const [featured, ...rest] = resolvedProjects;
   if (!featured) return null;
 
   return (
@@ -32,8 +45,14 @@ export function OpenSourceCatalog({ projects }: { projects: Project[] }) {
           <div className="flex flex-wrap items-center gap-6">
             <RepositoryStats project={featured} />
             <div className="flex flex-wrap gap-3">
-              <Link className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90" to={`/work/${featured.slug}`}>Documentation</Link>
-              <a className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-5 py-2.5 text-sm font-medium transition-all hover:bg-white/[0.1] hover:text-primary" href="https://github.com/NorbertoTaveras">GitHub <ExternalLink aria-hidden="true" className="size-4" /></a>
+              {featured.documentationUrl ? (
+                <a aria-label={`View ${featured.title} documentation`} className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90" href={featured.documentationUrl} rel="noreferrer" target="_blank">
+                  Documentation <ExternalLink aria-hidden="true" className="size-4" />
+                </a>
+              ) : (
+                <Link className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90" state={{ from: location.pathname }} to={`/work/${featured.slug}`}>Documentation</Link>
+              )}
+              <a aria-label={`View ${featured.title} on GitHub`} className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-5 py-2.5 text-sm font-medium transition-all hover:bg-white/[0.1] hover:text-primary" href={featured.repositoryUrl ?? 'https://github.com/NorbertoTaveras'} rel="noreferrer" target="_blank">GitHub <ExternalLink aria-hidden="true" className="size-4" /></a>
             </div>
           </div>
         </div>
@@ -55,7 +74,11 @@ export function OpenSourceCatalog({ projects }: { projects: Project[] }) {
           </div>
           <div className="flex items-center gap-6 md:flex-col md:items-end md:gap-4">
             <RepositoryStats project={project} />
-            <Link className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-5 py-2.5 text-sm font-medium transition-all hover:bg-white/[0.1] hover:text-primary" to={`/work/${project.slug}`}>View Repository <ExternalLink aria-hidden="true" className="size-4" /></Link>
+            {project.repositoryUrl ? (
+              <a className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-5 py-2.5 text-sm font-medium transition-all hover:bg-white/[0.1] hover:text-primary" href={project.repositoryUrl} rel="noreferrer" target="_blank">View Repository <ExternalLink aria-hidden="true" className="size-4" /></a>
+            ) : (
+              <Link className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-5 py-2.5 text-sm font-medium transition-all hover:bg-white/[0.1] hover:text-primary" state={{ from: location.pathname }} to={`/work/${project.slug}`}>View Repository <ExternalLink aria-hidden="true" className="size-4" /></Link>
+            )}
           </div>
         </article>
       ))}

@@ -38,7 +38,7 @@ export function WorkPage() {
         </section>
 
         <section>
-          <SectionHeading title="Open Source & Libraries" />
+          <SectionHeading cta="View All Open Source" title="Open Source & Libraries" to="/work/open-source" />
           <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] border-l-[3px] border-l-primary bg-white/[0.02] p-6 transition-colors hover:bg-white/[0.04] md:flex-row md:items-center">
             <div>
               <h3 className="flex flex-wrap items-center gap-3 text-lg font-semibold tracking-tight">

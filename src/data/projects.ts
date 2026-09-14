@@ -804,6 +804,32 @@ export const projects: Project[] = [
     };
   }),
   {
+    slug: 'lantern',
+    title: 'lantern',
+    category: 'open-source',
+    type: 'Android SDK',
+    description: 'A modular Android foundation SDK for common app infrastructure.',
+    technologies: ['Kotlin', 'Coroutines', 'Flow', 'Maven Central'],
+    visualLabel: 'Modular Android Foundation SDK',
+    version: 'v0.2.0',
+    stars: '0',
+    forks: '0',
+    repositoryUrl: 'https://github.com/NorbertoTaveras/lantern',
+    documentationUrl: 'https://norbertotaveras.github.io/lantern/',
+    detail: summary(
+      'A Kotlin-first collection of focused Android modules for reusable product infrastructure.',
+      [
+        'Keeps provider-neutral contracts separate from Firebase, Google, OkHttp, and WorkManager integrations.',
+        'Provides small modules for authentication, storage, networking, configuration, notifications, analytics, and app utilities.',
+        'Uses coroutines, Flow, typed models, and explicit result handling across its public APIs.',
+        'Publishes stable releases to Maven Central with public guides and generated API documentation.',
+      ],
+      {
+        codeSnippet: `implementation("io.github.norbertotaveras.lantern:lantern-core:<version>")`,
+      },
+    ),
+  },
+  {
     slug: 'compose-nav-transitions',
     title: 'compose-nav-transitions',
     category: 'open-source',
@@ -815,6 +841,7 @@ export const projects: Project[] = [
     visualLabel: 'OSS_01',
     stars: '845',
     forks: '42',
+    catalogHidden: true,
     detail: summary(
       'A focused Compose navigation library for seamless shared-element transitions.',
       [
@@ -857,6 +884,7 @@ export const projects: Project[] = [
     visualLabel: 'OSS_02',
     stars: '320',
     forks: '12',
+    catalogHidden: true,
     detail: summary(
       'An on-device database inspector built specifically for Android debug builds.',
       ['View Room tables directly on-device.', 'Edit records without rooting.', 'Keeps tooling isolated to debug builds.'],
@@ -880,6 +908,7 @@ export const projects: Project[] = [
     visualLabel: 'OSS_03',
     stars: '156',
     forks: '8',
+    catalogHidden: true,
     detail: summary(
       'A Ktor client plugin that centralizes bearer-token refresh and authentication state.',
       ['Refreshes OAuth2 bearer tokens.', 'Coordinates authentication state.', 'Integrates with Ktor client pipelines.'],
