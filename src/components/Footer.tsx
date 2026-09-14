@@ -1,17 +1,11 @@
 import { FileText, Mail } from 'lucide-react';
-import type { ReactNode } from 'react';
 import { site } from '../data/site';
 import { PageContainer } from './PageContainer';
-
-const BrandMark = ({ children }: { children: ReactNode }) => (
-  <span aria-hidden="true" className="w-4 text-center font-mono text-[0.65rem] font-semibold">
-    {children}
-  </span>
-);
+import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 const links = [
-  { label: 'GitHub', href: site.github, icon: <BrandMark>GH</BrandMark> },
-  { label: 'LinkedIn', href: site.linkedIn, icon: <BrandMark>in</BrandMark> },
+  { label: 'GitHub', href: site.github, icon: <GitHubIcon aria-hidden="true" className="size-4" /> },
+  { label: 'LinkedIn', href: site.linkedIn, icon: <LinkedInIcon aria-hidden="true" className="size-4" /> },
   { label: 'Email', href: `mailto:${site.email}`, icon: <Mail aria-hidden="true" className="size-4" /> },
   { label: 'Resume', href: site.resume, icon: <FileText aria-hidden="true" className="size-4" /> },
 ];
@@ -26,8 +20,6 @@ export function Footer() {
               className="flex items-center gap-2 transition-colors hover:text-primary"
               href={href}
               key={label}
-              rel={href.startsWith('http') ? 'noreferrer' : undefined}
-              target={href.startsWith('http') || href.endsWith('.pdf') ? '_blank' : undefined}
             >
               {icon}
               {label}

@@ -4,6 +4,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageContainer } from '../components/PageContainer';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
+import { OpenSourceCatalog } from '../components/OpenSourceCatalog';
+import { PersonalProjectCard } from '../components/PersonalProjectCard';
 import { ProjectCard } from '../components/ProjectCard';
 import { projectsByCategory } from '../data/projects';
 import type { ProjectCategory } from '../types/content';
@@ -29,6 +31,7 @@ const pageContent: Record<ProjectCategory, { title: string; breadcrumb: string; 
 export function CategoryPage({ category }: { category: ProjectCategory }) {
   const content = pageContent[category];
   const path = `/work/${category}`;
+  const visibleProjects = projectsByCategory(category).filter((project) => !project.catalogHidden);
 
   return (
     <AnimatedPage>
@@ -37,13 +40,19 @@ export function CategoryPage({ category }: { category: ProjectCategory }) {
         <div className="max-w-2xl">
           <BackLink to="/work">Back to Work</BackLink>
           <Breadcrumbs items={[{ label: 'Work', to: '/work' }, { label: content.breadcrumb }]} />
-          <PageHeader description={content.description} title={content.title} />
+          <PageHeader className="" description={content.description} title={content.title} />
         </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projectsByCategory(category).map((project) => (
-            <ProjectCard catalog key={project.slug} project={project} />
-          ))}
-        </div>
+        {category === 'open-source' ? (
+          <OpenSourceCatalog projects={visibleProjects} />
+        ) : (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visibleProjects.map((project) => (
+              category === 'personal'
+                ? <PersonalProjectCard key={project.slug} project={project} />
+                : <ProjectCard catalog key={project.slug} project={project} />
+            ))}
+          </div>
+        )}
       </PageContainer>
     </AnimatedPage>
   );

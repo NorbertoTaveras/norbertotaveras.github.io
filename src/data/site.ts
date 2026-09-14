@@ -24,15 +24,14 @@ export const navigation: NavigationItem[] = [
   { label: 'Work', to: '/work' },
   { label: 'Experience', to: '/experience' },
   { label: 'About', to: '/about' },
-  { label: 'Lab', to: '/lab' },
   { label: 'Contact', to: '/contact' },
 ];
 
 export const heroMetrics: Metric[] = [
   { value: '8+', label: 'Years Exp.' },
-  { value: '50M+', label: 'Active Installs' },
-  { value: '99.9%', label: 'Crash-free' },
-  { value: '12', label: 'OSS Contribs' },
+  { value: '531K+', label: 'Active Installs' },
+  { value: '8+', label: 'Production Apps' },
+  { value: '4+', label: 'SDKs / Libraries' },
 ];
 
 export const impactMetrics: Metric[] = [
@@ -40,19 +39,19 @@ export const impactMetrics: Metric[] = [
     eyebrow: 'Performance',
     value: '-40%',
     label: 'Reduced local build times',
-    description: 'by optimizing Gradle modules and applying convention plugins.',
+    description: 'through Gradle/module optimization.',
   },
   {
     eyebrow: 'Reliability',
-    value: '99.98%',
-    label: 'Crash-free sessions',
-    description: 'achieved by establishing strict CI/CD gates and MVI architecture.',
+    value: '-30%',
+    label: 'Reduced crash rate',
+    description: 'through architecture and stability improvements.',
   },
   {
-    eyebrow: 'User Experience',
-    value: '60fps',
-    label: 'Fluid scrolling',
-    description: 'across low-end devices via Baseline Profiles and Compose optimizations.',
+    eyebrow: 'Delivery',
+    value: '+40%',
+    label: 'Improved release cadence',
+    description: 'through CI/CD and engineering workflow improvements.',
   },
 ];
 
@@ -95,55 +94,58 @@ export const expertise: ExpertiseGroup[] = [
   },
 ];
 
-export const homeExpertise = expertise.slice(0, 4);
+export const homeExpertise: ExpertiseGroup[] = [
+  {
+    title: 'Android Platform',
+    skills: ['Kotlin', 'Jetpack Compose', 'Android Views', 'Coroutines', 'Flow', 'Navigation'],
+  },
+  {
+    title: 'Architecture',
+    skills: ['Clean Architecture', 'MVI / MVVM', 'Dagger/Hilt', 'Modularization'],
+  },
+  {
+    title: 'SDK/Frameworks',
+    skills: ['WorkManager', 'Room', 'BLE', 'MediaPipe', 'KMP', 'CMP'],
+  },
+  {
+    title: 'CI/CD & Tooling',
+    skills: ['Gradle', 'GitHub Actions', 'Fastlane', 'Azure DevOps', 'Sonatype Nexus', 'Jenkins'],
+  },
+];
 
 export const experience: ExperienceRole[] = [
   {
-    company: 'Fintech Global',
-    title: 'Lead Android Engineer',
-    period: '2023 - Present',
-    responsibilities: [
-      'Led the architecture and migration of 100+ screens to Jetpack Compose, establishing a new token-based design system.',
-      'Architected a scalable MVI presentation layer using Kotlin Flow, reducing state-related bugs by 60%.',
-      'Mentored 4 mid-level engineers in Kotlin idioms and reactive programming.',
-    ],
-    impact: 'Reduced app launch time by 25% through baseline profiles and lazy initialization.',
-    technologies: ['Kotlin', 'Compose', 'Coroutines', 'Hilt'],
-  },
-  {
-    company: 'Fintech Global',
+    company: 'Everi Holdings Inc.',
     title: 'Senior Android Engineer',
-    period: '2022 - 2023',
+    period: 'Jul. 2022 - Present',
+    previewPeriod: '2022 - Present',
     responsibilities: [
-      'Modularized the monolithic legacy codebase into 40+ feature modules.',
-      'Integrated complex third-party KYC and document scanning SDKs.',
+      'Led the technical integration of Venuetize Android applications following an acquisition, aligning multiple products with Everi’s mobile platform architecture, dependencies, and release processes.',
+      'Built and supported production Android applications for venue navigation, mobile engagement, ticketing, gaming, and event experiences.',
+      'Modernized legacy codebases using Kotlin, Jetpack Compose, MVVM/MVI, Hilt, modularization, and state-driven UI patterns.',
+      'Developed reusable Android frameworks, shared modules, and design-system components used across multiple mobile applications.',
+      'Owned integrations with Ticketmaster Retail, Ticketmaster Ignite, AXS, SeatGeek, Airship, and internal platform services.',
+      'Diagnosed complex production issues involving SDK integrations, navigation, application lifecycle, background processing, and release configuration.',
+      'Collaborated with product, design, backend, QA, and DevOps teams to define technical solutions and deliver reliable Android releases.',
     ],
-    impact: 'Improved local build times by 40% utilizing Gradle convention plugins.',
-    technologies: ['Java to Kotlin', 'Gradle', 'Modularization'],
+    impact:
+      'Integrated multiple Venuetize Android products with Everi’s mobile architecture and release processes while supporting reliable production releases.',
+    technologies: ['Kotlin', 'Jetpack Compose', 'MVVM/MVI', 'Hilt', 'Modularization', 'Ticketmaster', 'Airship'],
   },
   {
-    company: 'HealthTech Inc.',
-    title: 'Android Engineer',
-    period: '2019 - 2022',
+    company: 'Watsco',
+    title: 'Software Engineer - Android',
+    period: 'Aug. 2019 - Jul. 2022',
+    previewPeriod: '2019 - 2022',
     responsibilities: [
-      'Built background synchronization SDK using WorkManager, processing 1M+ events daily.',
-      'Implemented real-time biometric charts using custom Canvas drawing.',
-      'Established CI/CD pipeline using GitHub Actions and fastlane, automating Play Store releases.',
+      'Developed and maintained Kotlin and Java features for a production Android application used by HVAC contractors for inventory access, ordering, and field-service workflows.',
+      'Improved inventory search and ordering performance by optimizing REST API interactions, local data access, and application logic.',
+      'Refactored legacy Android components into reusable architectural layers, improving maintainability and reducing recurring defects.',
+      'Collaborated with product, backend, design, and QA teams throughout feature development, testing, and production releases.',
     ],
-    impact: 'SDK adopted by 3 major hospital partner apps, running with 99.9% crash-free sessions.',
-    technologies: ['Kotlin', 'RxJava', 'Room', 'BLE'],
-  },
-  {
-    company: 'Agency Studio',
-    title: 'Mobile Developer',
-    period: '2016 - 2019',
-    responsibilities: [
-      'Delivered 12+ apps across e-commerce, IoT, and social domains from 0 to 1.',
-      'Transitioned the entire Android team from Java to Kotlin in early 2017.',
-      'Integrated complex third-party SDKs including Stripe, Mapbox, and Firebase.',
-    ],
-    impact: 'Maintained a 4.8/5 average rating across 5 launched Google Play applications.',
-    technologies: ['Java', 'Kotlin', 'MVP', 'Retrofit'],
+    impact:
+      'Improved inventory search and ordering performance while refactoring legacy components to improve maintainability and reduce recurring defects.',
+    technologies: ['Kotlin', 'Java', 'REST APIs', 'Local Data', 'Android Views'],
   },
 ];
 

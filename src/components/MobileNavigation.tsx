@@ -69,7 +69,7 @@ export function MobileNavigation({ open, onClose, triggerRef }: MobileNavigation
       {open ? (
         <motion.div
           aria-label="Close navigation menu"
-          className="fixed inset-0 top-16 z-40 bg-black/70 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 top-16 z-40 bg-black/60 backdrop-blur-sm md:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -96,8 +96,8 @@ export function MobileNavigation({ open, onClose, triggerRef }: MobileNavigation
                   className={() =>
                     `relative flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                       activeFor(location.pathname, item.to)
-                        ? 'bg-white/10 text-white before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:bg-white'
-                        : 'text-neutral-400 hover:bg-white/5 hover:text-white'
+                        ? 'bg-primary/10 text-primary before:absolute before:inset-y-2 before:left-0 before:w-1 before:bg-primary'
+                        : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
                     }`
                   }
                   key={item.to}

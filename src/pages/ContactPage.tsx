@@ -2,6 +2,7 @@ import { Calendar, Download, Mail, MapPin } from 'lucide-react';
 import { AnimatedPage } from '../components/AnimatedPage';
 import { PageContainer } from '../components/PageContainer';
 import { PageMeta } from '../components/PageMeta';
+import { GitHubIcon, LinkedInIcon } from '../components/SocialIcons';
 import { site } from '../data/site';
 
 export function ContactPage() {
@@ -31,11 +32,11 @@ export function ContactPage() {
           </div>
           <div className="flex flex-col items-center justify-center gap-4 pt-4 sm:flex-row">
             <a className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 font-bold text-background transition-transform hover:bg-primary/90 active:scale-95 sm:w-auto" href={`mailto:${site.email}`}>Email Me</a>
-            <a className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-8 py-4 font-medium text-foreground transition-colors hover:bg-white/[0.1] sm:w-auto" download href={site.resume}><Download aria-hidden="true" className="size-4" /> Download Resume</a>
+            <a className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-8 py-4 font-medium text-foreground transition-colors hover:bg-white/[0.1] sm:w-auto" href={site.resume}><Download aria-hidden="true" className="size-4" /> Download Resume</a>
           </div>
           <div className="flex justify-center gap-4 pt-4">
-            <a aria-label="GitHub" className="flex size-14 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.05] font-mono text-xs font-semibold tracking-tight transition-colors hover:bg-white/[0.1] hover:text-primary" href={site.github} rel="noreferrer" target="_blank">GH</a>
-            <a aria-label="LinkedIn" className="flex size-14 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.05] font-mono font-semibold tracking-tight transition-colors hover:bg-white/[0.1] hover:text-primary" href={site.linkedIn} rel="noreferrer" target="_blank">in</a>
+            <a aria-label="GitHub" className="flex justify-center rounded-full border border-white/[0.1] bg-white/[0.05] p-4 transition-colors hover:bg-white/[0.1] hover:text-primary" href={site.github}><GitHubIcon aria-hidden="true" className="size-6" /></a>
+            <a aria-label="LinkedIn" className="flex justify-center rounded-full border border-white/[0.1] bg-white/[0.05] p-4 transition-colors hover:bg-white/[0.1] hover:text-primary" href={site.linkedIn}><LinkedInIcon aria-hidden="true" className="size-6" /></a>
           </div>
         </section>
       </PageContainer>

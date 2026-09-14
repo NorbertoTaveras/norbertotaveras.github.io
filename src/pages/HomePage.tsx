@@ -1,4 +1,5 @@
 import { ArrowRight, Download } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { AnimatedPage } from '../components/AnimatedPage';
 import { ExpertiseGroup } from '../components/ExpertiseGroup';
@@ -11,14 +12,21 @@ import { experience, heroMetrics, homeExpertise, impactMetrics, site } from '../
 import { featuredProjects } from '../data/projects';
 
 export function HomePage() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <AnimatedPage>
       <PageMeta path="/" />
       <PageContainer className="space-y-32">
         <section className="pt-10 md:pt-20" aria-labelledby="home-title">
-          <div className="max-w-4xl">
+          <motion.div
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-4xl"
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            transition={{ delay: reduceMotion ? 0 : 0.2, duration: reduceMotion ? 0 : 0.5, ease: 'easeOut' }}
+          >
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-sm text-muted-foreground">
-              <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
+              <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-primary" />
               Available for new opportunities
             </div>
             <h1 className="hero-title mb-8 bg-gradient-to-b from-white to-white/70 bg-clip-text text-5xl font-bold leading-[1.1] tracking-tighter text-transparent md:text-7xl" id="home-title">
@@ -31,19 +39,24 @@ export function HomePage() {
               <Link className="button-primary" to="/work">
                 View My Work <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
-              <a className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-6 py-3 font-medium text-foreground transition-colors hover:bg-white/[0.1]" download href={site.resume}>
+              <a className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-6 py-3 font-medium text-foreground transition-colors hover:bg-white/[0.1]" href={site.resume}>
                 <Download aria-hidden="true" className="size-4" /> Download Resume
               </a>
             </div>
-          </div>
-          <div className="mt-24 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-4">
+          </motion.div>
+          <motion.div
+            animate={{ opacity: 1 }}
+            className="mt-24 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-4"
+            initial={reduceMotion ? false : { opacity: 0 }}
+            transition={{ delay: reduceMotion ? 0 : 0.4, duration: reduceMotion ? 0 : 0.5 }}
+          >
             {heroMetrics.map((metric) => (
               <div className="flex flex-col items-center justify-center bg-background p-8 text-center" key={metric.label}>
                 <p className="mb-2 text-4xl font-bold tracking-tighter text-foreground">{metric.value}</p>
                 <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">{metric.label}</p>
               </div>
             ))}
-          </div>
+          </motion.div>
         </section>
 
         <section aria-labelledby="featured-work">
@@ -82,12 +95,11 @@ export function HomePage() {
                 key={`${role.company}-${role.title}`}
                 to="/experience"
               >
-                <span className="font-medium text-white">{role.title}</span>
-                <span className="text-sm text-muted-foreground">{role.company}</span>
-                <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
-                  {role.period}
-                  <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
-                </span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-primary">{role.title}</h3>
+                  <p className="text-sm text-muted-foreground">{role.company}</p>
+                </div>
+                <div className="mt-2 font-mono text-sm text-muted-foreground sm:mt-0">{role.previewPeriod ?? role.period}</div>
               </Link>
             ))}
           </div>

@@ -25,6 +25,7 @@ export interface CaseStudyDetail {
   decisions: ProjectDecision[];
   implementation: string;
   diagramLabel: string;
+  architectureLayers?: string[];
   results: string;
   metrics: Metric[];
   lessons: string;
@@ -55,12 +56,29 @@ export interface Project {
   stars?: string;
   forks?: string;
   detail: ProjectDetail;
+  homeDescription?: string;
+  homeTechnologies?: string[];
+  catalogDescription?: string;
+  catalogTechnologies?: string[];
+  catalogVisualLabel?: string;
+  catalogHidden?: boolean;
+  artwork?: {
+    screen: string;
+    icon: string;
+    alt: string;
+    accent: 'cyan' | 'orange' | 'pink' | 'blue' | 'gold' | 'green' | 'purple' | 'red';
+    detailFit?: 'contain';
+    width?: number;
+    height?: number;
+  };
+  storeUrl?: string;
 }
 
 export interface ExperienceRole {
   company: string;
   title: string;
   period: string;
+  previewPeriod?: string;
   responsibilities: string[];
   impact: string;
   technologies: string[];

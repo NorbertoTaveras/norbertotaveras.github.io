@@ -40,6 +40,33 @@ describe('portfolio routing', () => {
     expect(screen.getByLabelText('Breadcrumb')).toHaveTextContent('Personal Projects');
   });
 
+  it('renders Co-op Live as a full case study', () => {
+    renderRoute('/work/coop-live');
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Co-op Live — Venue Experience Platform' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'The Challenge' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Architecture & Technical Decisions' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Lessons Learned' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'View on Google Play' })).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?hl=en_US&id=com.venuetize.cooplive',
+    );
+  });
+
+  it('renders the Suns, Mercury, and Matchup Center app as a full case study', () => {
+    renderRoute('/work/suns-matchup-center');
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Suns • Mercury • Matchup Center — Multi-Mode Fan Platform' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'The Challenge' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Architecture & Technical Decisions' })).toBeInTheDocument();
+    expect(screen.getByText('3')).toBeInTheDocument();
+    expect(screen.getByText('Experience Modes')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'View on Google Play' })).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?hl=en_US&id=com.yinzcam.nba.suns',
+    );
+  });
+
   it('renders NotFound for unknown project slugs', async () => {
     renderRoute('/work/not-a-project');
     expect(await screen.findByRole('heading', { name: 'Page not found.' })).toBeInTheDocument();
@@ -118,5 +145,130 @@ describe('navigation and adaptable content', () => {
     renderRoute('/contact');
     expect(screen.getByRole('link', { name: 'Email Me' })).toHaveAttribute('href', 'mailto:nmtaveras@outlook.com');
     expect(screen.getByRole('link', { name: 'Download Resume' })).toHaveAttribute('href', '/resume.pdf');
+  });
+
+  it('features the supplied production apps on the homepage', () => {
+    renderRoute('/');
+
+    expect(screen.getByRole('heading', { name: 'Co-op Live' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Suns • Mercury • Matchup Center' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'View Co-op Live on Google Play' })).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?hl=en_US&id=com.venuetize.cooplive',
+    );
+    expect(screen.getByRole('link', { name: 'View Suns • Mercury • Matchup Center on Google Play' })).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?hl=en_US&id=com.yinzcam.nba.suns',
+    );
+  });
+
+  it('renders the supplied apps in More Professional Work', () => {
+    renderRoute('/work');
+
+    expect(screen.getByRole('heading', { name: 'Inter Miami + Nu Stadium' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Detroit Pistons' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Bruins+TD Garden' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'View Inter Miami + Nu Stadium on Google Play' })).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?hl=en_US&id=com.intermiamicf.androidapp',
+    );
+    expect(screen.getByRole('link', { name: 'View Detroit Pistons on Google Play' })).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?hl=en_US&id=com.b3connect.dmf.pistons',
+    );
+    expect(screen.getByRole('link', { name: 'View Bruins+TD Garden on Google Play' })).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?hl=en_US&id=com.tdgardenhub.android',
+    );
+  });
+
+  it('hides the Personal Projects preview from the main Work page', () => {
+    renderRoute('/work');
+
+    expect(screen.queryByRole('heading', { name: 'Personal Projects' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'View All Personal Projects' })).not.toBeInTheDocument();
+  });
+
+  it('hides Experiments & Lab from the Work page and site navigation', async () => {
+    const user = userEvent.setup();
+    renderRoute('/work');
+
+    expect(screen.queryByRole('heading', { name: 'Experiments & Lab' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'View All Lab Projects' })).not.toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Primary navigation' })).not.toHaveTextContent('Lab');
+
+    await user.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    expect(screen.getByRole('navigation', { name: 'Mobile navigation links' })).not.toHaveTextContent('Lab');
+  });
+
+  it('features Lantern in Open Source & Libraries on the Work page', () => {
+    renderRoute('/work');
+
+    expect(screen.getByRole('heading', { name: /lantern/i })).toBeInTheDocument();
+    expect(screen.getByText('v0.2.0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Lantern stars')).toHaveTextContent('0');
+    expect(screen.getByRole('link', { name: 'View Lantern on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/NorbertoTaveras/lantern',
+    );
+    expect(screen.queryByRole('heading', { name: /android-utils-ktx/i })).not.toBeInTheDocument();
+  });
+
+  it('renders the additional production apps in the Professional Work catalog', () => {
+    renderRoute('/work/professional');
+
+    const apps = [
+      ['Vegas Golden Knights', 'com.vegasgoldenknights.mobile'],
+      ['T-Mobile Arena', 'com.lasvegasarena.TMobile'],
+      ['Las Vegas Ballpark', 'com.lvballpark.android'],
+      ['Churchill Downs', 'com.venuetize.churchilldowns'],
+      ['Breeders’ Cup', 'com.yinzcam.venues.breederscup'],
+      ['Santa Anita Park', 'com.venue.santaanita'],
+      ['LAFC | BMO', 'com.venuetize.lafc'],
+      ['New York Islanders + UBS Arena', 'com.venuetize.islanders'],
+      ['Red Bull New York', 'com.venuetize.redbulls'],
+      ['Angel City FC', 'com.venuetize.acfc'],
+      ['Blue Bombers', 'com.smoothpay.bluebombers'],
+      ['Belmont Park', 'com.nyra.belmontpark'],
+    ] as const;
+
+    for (const [title, packageName] of apps) {
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: `View ${title} on Google Play` })).toHaveAttribute(
+        'href',
+        expect.stringContaining(`id=${packageName}`),
+      );
+    }
+  });
+
+  it('hides placeholder projects from the Professional Work catalog', () => {
+    renderRoute('/work/professional');
+
+    for (const title of [
+      'Global Fintech App',
+      'Health Monitoring SDK',
+      'E-Commerce App',
+      'IoT Controller App',
+      'Social Feed App',
+      'Agency Client App',
+    ]) {
+      expect(screen.queryByRole('heading', { name: title })).not.toBeInTheDocument();
+    }
+
+    expect(screen.getByRole('heading', { name: 'Co-op Live' })).toBeInTheDocument();
+  });
+
+  it('renders resume-backed roles in the homepage experience preview', () => {
+    renderRoute('/');
+    const preview = document.querySelector('#experience-preview');
+
+    expect(preview).toHaveTextContent('Senior Android Engineer');
+    expect(preview).toHaveTextContent('Everi Holdings Inc.');
+    expect(preview).toHaveTextContent('2022 - Present');
+    expect(preview).toHaveTextContent('Software Engineer - Android');
+    expect(preview).toHaveTextContent('Watsco');
+    expect(preview).toHaveTextContent('2019 - 2022');
+    expect(preview).not.toHaveTextContent('Fintech Global');
+    expect(preview).not.toHaveTextContent('HealthTech Inc.');
   });
 });

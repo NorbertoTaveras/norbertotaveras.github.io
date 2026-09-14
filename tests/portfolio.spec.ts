@@ -1,10 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { pageDefinitions } from '../src/data/site';
 
-const routes = ['/', '/work', '/work/professional', '/work/personal', '/work/open-source', '/experience', '/about', '/lab', '/contact', '/work/fintech-app', '/work/sideapp-01'];
+const routes = [...pageDefinitions.map(({ path }) => path), '/not-found'];
 
 for (const route of routes) {
   test(`${route} renders without overflow or serious accessibility violations`, async ({ page }) => {
+    const browserErrors: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') browserErrors.push(message.text());
+    });
+    page.on('pageerror', (error) => browserErrors.push(error.message));
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(route);
     await expect(page.locator('h1')).toBeVisible();
@@ -14,6 +20,7 @@ for (const route of routes) {
     const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
     expect(serious).toEqual([]);
+    expect(browserErrors).toEqual([]);
   });
 }
 
@@ -54,4 +61,20 @@ test('reduced motion removes entrance movement and transition time', async ({ pa
   expect(state.opacity).toBe('1');
   expect(state.transform).toBe('none');
   expect(state.buttonDuration).toBe('0s');
+});
+
+test('representative layouts stay overflow-safe at every parity width', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'This matrix explicitly controls its own viewport.');
+
+  const widths = [1440, 1280, 1024, 768, 390, 320];
+  const responsiveRoutes = ['/', '/work', '/work/professional', '/work/personal', '/work/open-source', '/experience', '/about', '/lab', '/contact', '/work/fintech-app'];
+
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: width >= 768 ? 1000 : 844 });
+    for (const route of responsiveRoutes) {
+      await page.goto(route);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+      expect(overflow, `${route} overflowed at ${width}px`).toBe(false);
+    }
+  }
 });

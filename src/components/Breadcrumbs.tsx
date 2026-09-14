@@ -5,9 +5,9 @@ export interface BreadcrumbItem {
   to?: string;
 }
 
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumbs({ items, className = 'mb-4' }: { items: BreadcrumbItem[]; className?: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-4">
+    <nav aria-label="Breadcrumb" className={className}>
       <ol className="flex flex-wrap items-center gap-2 font-mono text-sm text-muted-foreground">
         {items.map((item, index) => (
           <li className="flex items-center gap-2" key={`${item.label}-${index}`}>
@@ -16,11 +16,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
               <Link className="transition-colors hover:text-white" to={item.to}>
                 {item.label}
               </Link>
-            ) : (
-              <span aria-current="page" className="text-neutral-300">
-                {item.label}
-              </span>
-            )}
+            ) : <span aria-current="page">{item.label}</span>}
           </li>
         ))}
       </ol>
