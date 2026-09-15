@@ -43,10 +43,3 @@ await writeFile(
   new URL('404.html', root),
   htmlFor('/not-found', 'Page Not Found | Norberto Taveras', 'The requested page could not be found.'),
 );
-
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map(([path]) => `  <url><loc>${siteUrl}${path === '/' ? '/' : path}</loc></url>`).join('\n')}
-</urlset>
-`;
-await writeFile(new URL('sitemap.xml', root), sitemap);

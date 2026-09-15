@@ -37,7 +37,7 @@ test('mobile menu reports state and closes after navigation', async ({ page }, t
   await expect(page.getByRole('dialog', { name: 'Mobile navigation' })).toBeHidden();
 });
 
-test('local previews do not initialize production visitor tracking', async ({ page }) => {
+test('local previews do not initialize production analytics or visitor tracking', async ({ page }) => {
   const trackingRequests: string[] = [];
   page.on('request', (request) => {
     if (/googletagmanager\.com|ipapi\.co|emailjs\./.test(request.url())) trackingRequests.push(request.url());
@@ -48,6 +48,13 @@ test('local previews do not initialize production visitor tracking', async ({ pa
   await expect(page.locator('#google-tag-script')).toHaveCount(0);
   expect(await page.evaluate(() => window.gtag)).toBeUndefined();
   expect(trackingRequests).toEqual([]);
+});
+
+test('every page tells search engines not to index it', async ({ page }) => {
+  for (const route of ['/', '/work', '/about', '/work/coop-live', '/not-found']) {
+    await page.goto(route);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow, noarchive');
+  }
 });
 
 test('top-level pages retain the full navigation', async ({ page }, testInfo) => {

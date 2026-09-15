@@ -8,7 +8,8 @@ import { MetricCard } from '../components/MetricCard';
 import { PageContainer } from '../components/PageContainer';
 import { PageMeta } from '../components/PageMeta';
 import { SectionHeading } from '../components/SectionHeading';
-import { experience, heroMetrics, homeExpertise, impactMetrics, site } from '../data/site';
+import { TrackedResumeLink } from '../components/TrackedResumeLink';
+import { experience, heroMetrics, homeExpertise, impactMetrics } from '../data/site';
 import { featuredProjects } from '../data/projects';
 
 export function HomePage() {
@@ -35,9 +36,9 @@ export function HomePage() {
               <Link className="button-primary" to="/work">
                 View My Work <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
-              <a className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-6 py-3 font-medium text-foreground transition-colors hover:bg-white/[0.1]" href={site.resume}>
+              <TrackedResumeLink className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.05] px-6 py-3 font-medium text-foreground transition-colors hover:bg-white/[0.1]" placement="home">
                 <Download aria-hidden="true" className="size-4" /> Download Resume
-              </a>
+              </TrackedResumeLink>
             </div>
           </motion.div>
           <motion.div

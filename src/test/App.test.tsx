@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
+import { vi } from 'vitest';
 import { App } from '../App';
 import { ExpertiseGroup } from '../components/ExpertiseGroup';
 import { expertise, pageDefinitions } from '../data/site';
@@ -182,6 +183,7 @@ describe('portfolio routing', () => {
     renderRoute('/contact');
     await waitFor(() => expect(document.title).toBe('Contact | Norberto Taveras'));
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('Get in touch'));
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow, noarchive');
   });
 
   it('provides metadata for every generated page', () => {
@@ -251,6 +253,37 @@ describe('navigation and adaptable content', () => {
     renderRoute('/contact');
     expect(screen.getByRole('link', { name: 'Email Me' })).toHaveAttribute('href', 'mailto:nmtaveras@outlook.com');
     expect(screen.getByRole('link', { name: 'Download Resume' })).toHaveAttribute('href', '/resume.pdf');
+  });
+
+  it('tracks Resume clicks with their page and placement', () => {
+    const gtag = vi.fn();
+    const preventNavigation = (event: MouseEvent) => event.preventDefault();
+    document.addEventListener('click', preventNavigation);
+    window.gtag = gtag;
+    const home = renderRoute('/');
+
+    const homeResumeLinks = document.querySelectorAll<HTMLAnchorElement>('[data-resume-placement]');
+    expect([...homeResumeLinks].map((link) => link.dataset.resumePlacement)).toEqual(['header', 'home', 'footer']);
+    fireEvent.click(document.querySelector<HTMLAnchorElement>('[data-resume-placement="home"]')!, { button: 1 });
+    expect(gtag).toHaveBeenCalledWith('event', 'resume_download', {
+      link_text: 'Download Resume',
+      link_url: 'http://localhost:3000/resume.pdf',
+      page_path: '/',
+      placement: 'home',
+    });
+
+    home.unmount();
+    renderRoute('/contact');
+    expect([...document.querySelectorAll<HTMLAnchorElement>('[data-resume-placement]')].map((link) => link.dataset.resumePlacement)).toEqual([
+      'header',
+      'contact',
+      'footer',
+    ]);
+    fireEvent.click(document.querySelector<HTMLAnchorElement>('[data-resume-placement="contact"]')!, { button: 1 });
+    expect(gtag).toHaveBeenCalledWith('event', 'resume_download', expect.objectContaining({ placement: 'contact' }));
+
+    document.removeEventListener('click', preventNavigation);
+    window.gtag = undefined;
   });
 
   it('features the supplied production apps on the homepage', () => {

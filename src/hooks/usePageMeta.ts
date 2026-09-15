@@ -28,6 +28,7 @@ export function usePageMeta({ title, description, path, type = 'website' }: Page
 
     document.title = title;
     setMeta('description', 'name', description);
+    setMeta('robots', 'name', 'noindex, nofollow, noarchive');
     setMeta('og:type', 'property', type);
     setMeta('og:title', 'property', title);
     setMeta('og:description', 'property', description);
