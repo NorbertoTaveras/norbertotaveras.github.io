@@ -171,7 +171,7 @@ const staticPages: PageDefinition[] = [
     path: '/',
     header: 'full',
     title: 'Norberto Taveras — Senior Android Engineer',
-    description: 'Senior Android Engineer building scalable mobile experiences used by millions.',
+    description: 'Senior Android Engineer building scalable, polished mobile experiences.',
   },
   {
     path: '/work',

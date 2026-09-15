@@ -13,8 +13,15 @@ const renderRoute = (path: string) =>
   );
 
 describe('portfolio routing', () => {
+  it('does not initialize production tracking on localhost', () => {
+    renderRoute('/');
+
+    expect(document.getElementById('google-tag-script')).not.toBeInTheDocument();
+    expect(window.gtag).toBeUndefined();
+  });
+
   it.each([
-    ['/', /Senior Android Engineer building scalable/i],
+    ['/', /Senior Android Engineer building scalable, polished mobile experiences/i],
     ['/work', /^Work$/i],
     ['/work/professional', /^Professional Work$/i],
     ['/work/personal', /^Personal Projects$/i],
@@ -152,6 +159,20 @@ describe('portfolio routing', () => {
     expect(within(infrastructureGroup!).queryByText('Espresso')).not.toBeInTheDocument();
   });
 
+  it('renders Current Interests as the larger Figma-style interest cards', () => {
+    renderRoute('/about');
+    const section = screen.getByTestId('current-interests-section');
+    const list = within(section).getByRole('list');
+
+    expect(within(list).getAllByRole('listitem')).toHaveLength(4);
+    expect(within(list).getByText('Kotlin Multiplatform (iOS & Web)')).toHaveClass(
+      'rounded-xl',
+      'px-4',
+      'py-3',
+      'text-sm',
+    );
+  });
+
   it('renders NotFound for unknown project slugs', async () => {
     renderRoute('/work/not-a-project');
     expect(await screen.findByRole('heading', { name: 'Page not found.' })).toBeInTheDocument();
@@ -247,11 +268,20 @@ describe('navigation and adaptable content', () => {
     );
   });
 
-  it('shows the role and location in the homepage status pill', () => {
+  it('starts the homepage hero directly with the headline', () => {
     renderRoute('/');
 
-    expect(screen.getByText('Senior Android Engineer · Miami, FL')).toBeInTheDocument();
-    expect(screen.queryByText('Available for new opportunities')).not.toBeInTheDocument();
+    const headline = screen.getByRole('heading', {
+      level: 1,
+      name: /Senior Android Engineer building scalable, polished mobile experiences/i,
+    });
+    expect(headline.parentElement?.firstElementChild).toBe(headline);
+    expect(
+      screen.getByText(
+        'Specializing in performance, scalable architecture, and polished mobile experiences, with growing cross-platform experience in Kotlin Multiplatform and Compose Multiplatform.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Senior Android Engineer · Miami, FL')).not.toBeInTheDocument();
   });
 
   it('renders the supplied apps in More Professional Work', () => {

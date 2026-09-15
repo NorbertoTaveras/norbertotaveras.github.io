@@ -3,7 +3,6 @@ import { AnimatedPage } from '../components/AnimatedPage';
 import { PageContainer } from '../components/PageContainer';
 import { PageMeta } from '../components/PageMeta';
 import { SectionHeading } from '../components/SectionHeading';
-import { SkillChip } from '../components/SkillChip';
 import { expertise } from '../data/site';
 
 const philosophy = [
@@ -107,11 +106,18 @@ export function AboutPage() {
           </div>
         </section>
 
-        <section>
+        <section data-testid="current-interests-section">
           <SectionHeading title="Current Interests" />
-          <div className="flex flex-wrap gap-3">
-            {interests.map((interest) => <SkillChip key={interest}>{interest}</SkillChip>)}
-          </div>
+          <ul className="flex flex-wrap gap-4">
+            {interests.map((interest) => (
+              <li
+                className="cursor-default rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-sm text-muted-foreground"
+                key={interest}
+              >
+                {interest}
+              </li>
+            ))}
+          </ul>
         </section>
       </PageContainer>
     </AnimatedPage>

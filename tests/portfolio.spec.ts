@@ -37,6 +37,19 @@ test('mobile menu reports state and closes after navigation', async ({ page }, t
   await expect(page.getByRole('dialog', { name: 'Mobile navigation' })).toBeHidden();
 });
 
+test('local previews do not initialize production visitor tracking', async ({ page }) => {
+  const trackingRequests: string[] = [];
+  page.on('request', (request) => {
+    if (/googletagmanager\.com|ipapi\.co|emailjs\./.test(request.url())) trackingRequests.push(request.url());
+  });
+
+  await page.goto('/');
+
+  await expect(page.locator('#google-tag-script')).toHaveCount(0);
+  expect(await page.evaluate(() => window.gtag)).toBeUndefined();
+  expect(trackingRequests).toEqual([]);
+});
+
 test('top-level pages retain the full navigation', async ({ page }, testInfo) => {
   for (const route of ['/', '/work', '/experience', '/about', '/contact']) {
     await page.goto(route);
@@ -191,6 +204,24 @@ test('reduced motion removes entrance movement and transition time', async ({ pa
   expect(state.opacity).toBe('1');
   expect(state.transform).toBe('none');
   expect(state.buttonDuration).toBe('0s');
+});
+
+test('the Home hero begins with the headline and balanced top spacing', async ({ page }) => {
+  await page.goto('/');
+
+  const headline = page.getByRole('heading', {
+    level: 1,
+    name: /Senior Android Engineer building scalable, polished mobile experiences/i,
+  });
+  await expect(headline).toBeVisible();
+  await expect(page.getByText('Senior Android Engineer · Miami, FL')).toHaveCount(0);
+  expect(await headline.evaluate((element) => element.parentElement?.firstElementChild === element)).toBe(true);
+
+  await expect.poll(async () => (await headline.boundingBox())?.y ?? Number.POSITIVE_INFINITY).toBeLessThanOrEqual(120);
+  const headlineBox = await headline.boundingBox();
+  expect(headlineBox).not.toBeNull();
+  expect(headlineBox!.y).toBeGreaterThanOrEqual(104);
+  expect(headlineBox!.y).toBeLessThanOrEqual(120);
 });
 
 test('Experience role year ranges remain on one line', async ({ page }) => {

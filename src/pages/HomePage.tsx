@@ -25,15 +25,11 @@ export function HomePage() {
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             transition={{ delay: reduceMotion ? 0 : 0.2, duration: reduceMotion ? 0 : 0.5, ease: 'easeOut' }}
           >
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-sm text-muted-foreground">
-              <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-primary" />
-              Senior Android Engineer · Miami, FL
-            </div>
             <h1 className="hero-title mb-8 bg-gradient-to-b from-white to-white/70 bg-clip-text text-5xl font-bold leading-[1.1] tracking-tighter text-transparent md:text-7xl" id="home-title">
-              Senior Android Engineer building scalable mobile experiences used by millions.
+              Senior Android Engineer building scalable, polished mobile experiences.
             </h1>
             <p className="mb-12 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              Specializing in performance tuning, Clean Architecture, and crafting fluid UIs. Currently exploring the frontiers of Kotlin Multiplatform and Compose.
+              Specializing in performance, scalable architecture, and polished mobile experiences, with growing cross-platform experience in Kotlin Multiplatform and Compose Multiplatform.
             </p>
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Link className="button-primary" to="/work">
