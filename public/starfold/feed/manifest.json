@@ -1,0 +1,12 @@
+{
+    "schemaVersion": 1,
+    "epoch": "2027-01-04",
+    "daily": [
+        {
+            "file": "daily-0001-0450.json",
+            "firstNumber": 1,
+            "lastNumber": 450
+        }
+    ],
+    "practice": "practice.json"
+}
