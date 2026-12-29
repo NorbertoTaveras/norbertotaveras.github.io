@@ -1,0 +1,1592 @@
+{
+    "schemaVersion": 1,
+    "epoch": "2027-01-04",
+    "firstNumber": 541,
+    "lastNumber": 630,
+    "puzzles": [
+        {
+            "number": 541,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "DAAAAB",
+                "DAAABB",
+                "DCCBBE",
+                "DCBBEE",
+                "DFEEEE",
+                "DFEEEE"
+            ],
+            "tier": 5,
+            "score": 530
+        },
+        {
+            "number": 542,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "BBBBBAA",
+                "FFBBBAC",
+                "FDDDCCC",
+                "FDDDDEE",
+                "FDFFDDE",
+                "FFFFGGE",
+                "FGGGGEE"
+            ],
+            "tier": 5,
+            "score": 533
+        },
+        {
+            "number": 543,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "AAAAAAAC",
+                "ADABBACC",
+                "ADDDBCCC",
+                "ADDBBCCC",
+                "DDDBECCC",
+                "DFDEEGGC",
+                "DFHHEEGC",
+                "HHHHEGGG"
+            ],
+            "tier": 4,
+            "score": 414
+        },
+        {
+            "number": 544,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "AABBBBBB",
+                "AAABBBDD",
+                "ACCCBBBD",
+                "CCDDDDDD",
+                "CCCDDEDD",
+                "GGGEEEFF",
+                "GGGHHHHH",
+                "GGGHHHHH"
+            ],
+            "tier": 6,
+            "score": 701
+        },
+        {
+            "number": 545,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "HHHGGGDDD",
+                "HHGGGGGDC",
+                "HHHGGEEEC",
+                "IHHIIEEEC",
+                "IIIIEEECC",
+                "IIIFFFECC",
+                "AIFFFFCCC",
+                "AAAAFBBBB",
+                "AAABBBBBB"
+            ],
+            "tier": 6,
+            "score": 812
+        },
+        {
+            "number": 546,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "ACCCCCCDBB",
+                "AACDDCDDDB",
+                "AACCDDDDDB",
+                "ECCDDGDBBB",
+                "EEEEGGBBIJ",
+                "EEEEGGIIIJ",
+                "EEEEHGJJIJ",
+                "EEEHHGGJJJ",
+                "EFHHHGHJHJ",
+                "FFFFHHHHHJ"
+            ],
+            "tier": 6,
+            "score": 1045
+        },
+        {
+            "number": 547,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "CAAAA",
+                "CCEBB",
+                "CEEDD",
+                "EEDDD",
+                "EEDDD"
+            ],
+            "tier": 3,
+            "score": 309
+        },
+        {
+            "number": 548,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "AAAABB",
+                "AAABBB",
+                "CABBDD",
+                "CEBBDF",
+                "CEEEEF",
+                "CEEEEF"
+            ],
+            "tier": 3,
+            "score": 314
+        },
+        {
+            "number": 549,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "CCCAABB",
+                "CCCCBBB",
+                "CCCCBDD",
+                "CFCEDDD",
+                "CFFEEFD",
+                "GGFFFFG",
+                "GGGGGGG"
+            ],
+            "tier": 5,
+            "score": 529
+        },
+        {
+            "number": 550,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "AAAAAAAA",
+                "AAAAAAAB",
+                "CCAAAABB",
+                "CCDDFFFB",
+                "CCGDFEEE",
+                "GCGDFFFE",
+                "GGGHFEFE",
+                "GGGHFEEE"
+            ],
+            "tier": 5,
+            "score": 524
+        },
+        {
+            "number": 551,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "CCCCBBAA",
+                "CCCCBBDD",
+                "CCCCBBDD",
+                "CBBBBDDF",
+                "CBEEEDFF",
+                "EEEHHHHF",
+                "EGGGHFFF",
+                "GGHHHHHH"
+            ],
+            "tier": 6,
+            "score": 749
+        },
+        {
+            "number": 552,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "IIIIIHHAA",
+                "IFFIHHHHA",
+                "FFFIHHGGA",
+                "CFFFGGGAA",
+                "CFFFFGDDD",
+                "CCFEGGEDD",
+                "CEEEEEEED",
+                "CCCCBEEDD",
+                "CCBBBBDDD"
+            ],
+            "tier": 6,
+            "score": 865
+        },
+        {
+            "number": 553,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "DDDCCCCCAA",
+                "DDDDCCCCAA",
+                "DDDDDDCCCA",
+                "EEFDDDGGHA",
+                "EEFDDDGGHA",
+                "EFFFFFGGHH",
+                "EBFFFFGHHH",
+                "BBBIIIIJHH",
+                "BBIIIIJJHJ",
+                "BBBIJJJJJJ"
+            ],
+            "tier": 6,
+            "score": 921
+        },
+        {
+            "number": 554,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "BBBAA",
+                "BBBAC",
+                "BBDEC",
+                "DDDEC",
+                "DDEEE"
+            ],
+            "tier": 3,
+            "score": 309
+        },
+        {
+            "number": 555,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "BAAAAD",
+                "BBBBBD",
+                "BBBCCD",
+                "EEEEFD",
+                "EEEFFF",
+                "EEEFFF"
+            ],
+            "tier": 5,
+            "score": 518
+        },
+        {
+            "number": 556,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "BAAACCC",
+                "BBBACCC",
+                "BBDACCC",
+                "BBDACCC",
+                "EDDDDGC",
+                "EDFFFGG",
+                "EFFFGGG"
+            ],
+            "tier": 5,
+            "score": 527
+        },
+        {
+            "number": 557,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "BBBBAACC",
+                "BBBDACCC",
+                "BDDDDCCC",
+                "BDEDDCCC",
+                "BDEEEGGC",
+                "BBFFEHGG",
+                "BBHHHHHG",
+                "BBHHHHHH"
+            ],
+            "tier": 5,
+            "score": 560
+        },
+        {
+            "number": 558,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "BBBBAAAC",
+                "BBBBBAAC",
+                "BEBDDDCC",
+                "BEEEEDDD",
+                "EEEHHHGG",
+                "FHEEHHHG",
+                "FHHEHGGG",
+                "FHHHHGGG"
+            ],
+            "tier": 6,
+            "score": 686
+        },
+        {
+            "number": 559,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "DDDDDCCCB",
+                "EEDCCCFCB",
+                "EEDDCCFFB",
+                "EDDGGFFBB",
+                "EEGGFFFBB",
+                "EEGFFAAAA",
+                "HGGFIIAAA",
+                "HHGIIIAAA",
+                "HHGIIAAAA"
+            ],
+            "tier": 6,
+            "score": 831
+        },
+        {
+            "number": 560,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "BBBBBBBAAA",
+                "DDCCCBBFFA",
+                "DDCBBBFFFF",
+                "DDCBFFFGGF",
+                "DDCCCFFGGF",
+                "DDDIIIJGGG",
+                "EEDDIIJGGG",
+                "EEDIIJJGHH",
+                "EIIIHHHGGH",
+                "EEEIIHHHHH"
+            ],
+            "tier": 6,
+            "score": 949
+        },
+        {
+            "number": 561,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "BBBAA",
+                "BBBBA",
+                "BBEEC",
+                "DDECC",
+                "EEEEE"
+            ],
+            "tier": 3,
+            "score": 307
+        },
+        {
+            "number": 562,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "AAABBB",
+                "DDABBB",
+                "DCCBEB",
+                "DCEEEB",
+                "FFEEEE",
+                "FFFFEE"
+            ],
+            "tier": 5,
+            "score": 526
+        },
+        {
+            "number": 563,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "BBBBCAA",
+                "BBBCCDA",
+                "BCBCEDD",
+                "CCCCEDD",
+                "GFFEEEE",
+                "GGFFFEE",
+                "GGGGGGE"
+            ],
+            "tier": 5,
+            "score": 549
+        },
+        {
+            "number": 564,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "AACCCDDB",
+                "EACCCDDB",
+                "EEECCCDD",
+                "EEECFDDD",
+                "GEFFFFFD",
+                "GEEEFFFH",
+                "GGGEGFFH",
+                "GGGGGGHH"
+            ],
+            "tier": 5,
+            "score": 524
+        },
+        {
+            "number": 565,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "DDDDAACB",
+                "DDDDACCB",
+                "FDEEACCB",
+                "FDDEEECC",
+                "FDDEEGGG",
+                "FFFHEGGG",
+                "HFHHHHGG",
+                "HHHHHHHG"
+            ],
+            "tier": 6,
+            "score": 737
+        },
+        {
+            "number": 566,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "AAAAACDDD",
+                "AACCCCDDD",
+                "CCCFFCGDD",
+                "BCFFGGGGD",
+                "BBHFFFGGD",
+                "BBHHFGGDD",
+                "HHHHHHGEE",
+                "HHHHIIGEE",
+                "HIIIIIIEE"
+            ],
+            "tier": 6,
+            "score": 851
+        },
+        {
+            "number": 567,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "JJJJJIAAAA",
+                "JJJJJIAABA",
+                "JJIIIIIABB",
+                "JJIIHIBBBB",
+                "JGIIHIEBCB",
+                "GGGHHHECCC",
+                "FHHHDEECEE",
+                "FHHFDEECEE",
+                "FFHFDDEEEE",
+                "FFFFDDDEEE"
+            ],
+            "tier": 6,
+            "score": 948
+        },
+        {
+            "number": 568,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "BAAAA",
+                "BACCE",
+                "DDCCE",
+                "DDCCE",
+                "DEEEE"
+            ],
+            "tier": 3,
+            "score": 311
+        },
+        {
+            "number": 569,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "CBBAAA",
+                "CCBBAA",
+                "CCBBAA",
+                "BBBDDA",
+                "EEFDDA",
+                "FFFDDD"
+            ],
+            "tier": 3,
+            "score": 314
+        },
+        {
+            "number": 570,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "AAABBBC",
+                "AABBBCC",
+                "EADDDDC",
+                "EEEDCCC",
+                "EGGGFFF",
+                "GGFFFFF",
+                "GGFFFFF"
+            ],
+            "tier": 4,
+            "score": 411
+        },
+        {
+            "number": 571,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "BBCCCCAA",
+                "BBCCCCDE",
+                "CCCDDDDE",
+                "CCHDDDEE",
+                "GCHFDDEE",
+                "GCHFFDDE",
+                "GGHFFFDE",
+                "GHHHFFEE"
+            ],
+            "tier": 4,
+            "score": 420
+        },
+        {
+            "number": 572,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "AAAADDDB",
+                "AAACCDBB",
+                "AACCDDFF",
+                "ACCDDDDF",
+                "AACEEDFF",
+                "AAHEEEEF",
+                "AAHEGEFF",
+                "AHHHGFFF"
+            ],
+            "tier": 6,
+            "score": 683
+        },
+        {
+            "number": 573,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "EEEEEFAAA",
+                "EEEGFFFAA",
+                "EDEGFFFAA",
+                "EDEGGGGAA",
+                "DDDDBGGAB",
+                "CCCCBBGAB",
+                "CCCHIBBBB",
+                "CHHHIIIIB",
+                "CCHHHHHIB"
+            ],
+            "tier": 6,
+            "score": 878
+        },
+        {
+            "number": 574,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "AAFFEEDDDD",
+                "AAFEEEDDDD",
+                "AAFFEEEDDD",
+                "AFFFFJIIDD",
+                "GGFFJJIIIC",
+                "HGGFJJICIC",
+                "HGGGJIICCC",
+                "HHHHJIBCCC",
+                "HHIIIIBBBB",
+                "HHHHBBBBBB"
+            ],
+            "tier": 6,
+            "score": 1067
+        },
+        {
+            "number": 575,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "EEEAA",
+                "EBBCA",
+                "EBBCC",
+                "EBDDD",
+                "EBBDD"
+            ],
+            "tier": 3,
+            "score": 309
+        },
+        {
+            "number": 576,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "BBBAAC",
+                "BBDACC",
+                "EEDCCC",
+                "EDDCCC",
+                "EFDDCC",
+                "EFFFCC"
+            ],
+            "tier": 5,
+            "score": 534
+        },
+        {
+            "number": 577,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "CCAAABB",
+                "CCADDBB",
+                "ECDDDBB",
+                "ECCDDDB",
+                "EFGGDBB",
+                "EFFGGBB",
+                "FFGGGBB"
+            ],
+            "tier": 3,
+            "score": 313
+        },
+        {
+            "number": 578,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "CCCAAAAA",
+                "CCCBBBAA",
+                "CCCBBBAA",
+                "BBBBEDAD",
+                "BBBEEDDD",
+                "EEEEEDDF",
+                "HGGGGFFF",
+                "HHHHGGGG"
+            ],
+            "tier": 5,
+            "score": 544
+        },
+        {
+            "number": 579,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "BBBBBBAA",
+                "BDDEBBBC",
+                "BBDEEEEC",
+                "DDDDEECC",
+                "FDGEEEEE",
+                "FDGGGEHH",
+                "FDGGGHHH",
+                "FDDGGHHH"
+            ],
+            "tier": 6,
+            "score": 678
+        },
+        {
+            "number": 580,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "AACCCBBBB",
+                "AACHCCCBB",
+                "AAAHCHCBB",
+                "AAAHHHHHI",
+                "EEEGGGIII",
+                "DDEGGGGGI",
+                "DEEEEGGGI",
+                "DDFFFFIGI",
+                "DDFFFFIII"
+            ],
+            "tier": 6,
+            "score": 870
+        },
+        {
+            "number": 581,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "DDDDAAABBB",
+                "DDDAAAAABB",
+                "DDDDDACACC",
+                "DEEDCCCCCC",
+                "DEEEICJGGC",
+                "DEIIICJJGG",
+                "FEHIIIJGGJ",
+                "FEHHIIJJJJ",
+                "FEHHHIIIJJ",
+                "FFHHHHHIJJ"
+            ],
+            "tier": 6,
+            "score": 988
+        },
+        {
+            "number": 582,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "AAAAB",
+                "CABBB",
+                "CCBBB",
+                "CCDBB",
+                "CDDEE"
+            ],
+            "tier": 3,
+            "score": 307
+        },
+        {
+            "number": 583,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "AAAAAA",
+                "CCABBB",
+                "CCABDF",
+                "CEEEDF",
+                "CEFFFF",
+                "CEFFFF"
+            ],
+            "tier": 5,
+            "score": 532
+        },
+        {
+            "number": 584,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "BBBBBAA",
+                "EBBFDCA",
+                "EEFFDCC",
+                "EEFDDDD",
+                "GEFFFDD",
+                "GGGFDDD",
+                "GFFFFFD"
+            ],
+            "tier": 5,
+            "score": 547
+        },
+        {
+            "number": 585,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "EEAAAABB",
+                "EEEACABB",
+                "EEEACABB",
+                "EECCCDDB",
+                "EEEEDDBB",
+                "FFGEDDDB",
+                "HHGGGDDB",
+                "HHGGGDDB"
+            ],
+            "tier": 5,
+            "score": 548
+        },
+        {
+            "number": 586,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "AAACCCCB",
+                "ACCCCCCB",
+                "AEECCDDD",
+                "EEEEDDDD",
+                "EFEDDHHG",
+                "EFFFFHHG",
+                "EFFFHHGG",
+                "FFFFHHHH"
+            ],
+            "tier": 6,
+            "score": 711
+        },
+        {
+            "number": 587,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "ABBBCCDDD",
+                "AABBBCCCD",
+                "AAABBBCDD",
+                "AFAGGBBDD",
+                "AFFFGBDDE",
+                "HFFFGGGGE",
+                "HHFFFGGEE",
+                "HHHFIIIEE",
+                "HHHIIIIEE"
+            ],
+            "tier": 6,
+            "score": 836
+        },
+        {
+            "number": 588,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "DDCCBBBBBA",
+                "DDCCBBBAAA",
+                "DCCCBBAAAA",
+                "IICIBHAAAA",
+                "IIIIBHGGGG",
+                "HHHIHHGFGG",
+                "JJHHHHFFFF",
+                "JJJHHHEFFF",
+                "JJJJJEEEEF",
+                "JJJJJJEEEE"
+            ],
+            "tier": 6,
+            "score": 938
+        },
+        {
+            "number": 589,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "BBBAC",
+                "DBBAC",
+                "DBBEC",
+                "DBBEE",
+                "DDEEE"
+            ],
+            "tier": 3,
+            "score": 309
+        },
+        {
+            "number": 590,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "AAAAAA",
+                "BAACCC",
+                "BDAACE",
+                "DDFFEE",
+                "DFFEEE",
+                "DFFEEE"
+            ],
+            "tier": 4,
+            "score": 416
+        },
+        {
+            "number": 591,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "EDDDBBA",
+                "EDDBBAA",
+                "EDDDCCC",
+                "EDDDFFC",
+                "EEEGFFF",
+                "GGGGFFF",
+                "GGGGFFF"
+            ],
+            "tier": 5,
+            "score": 527
+        },
+        {
+            "number": 592,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "DCCAABBB",
+                "DCCABBFF",
+                "DCCCCCFF",
+                "DDDCCCFF",
+                "DDDEEFFF",
+                "GGGEFFFH",
+                "GGGEHHHH",
+                "GGGEHHHH"
+            ],
+            "tier": 5,
+            "score": 538
+        },
+        {
+            "number": 593,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "CAAAABBB",
+                "CAADBBBB",
+                "CCCDEBEB",
+                "CDDDEEEB",
+                "FFDDEEEB",
+                "FFFHHEEE",
+                "GGFFHEEE",
+                "GGGHHHEE"
+            ],
+            "tier": 6,
+            "score": 675
+        },
+        {
+            "number": 594,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "BBCCCCCDD",
+                "BBCCCCEDD",
+                "BBBBECEED",
+                "BBBFEEEGD",
+                "BFFFEGGGD",
+                "AAFIIIGGD",
+                "AFFIHHGGG",
+                "AIFIHHHGG",
+                "AIIIHHHHH"
+            ],
+            "tier": 6,
+            "score": 842
+        },
+        {
+            "number": 595,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "BBBBBBBAAA",
+                "BBBCCBDDDA",
+                "BCCCDDDAAA",
+                "BCCCCCDDAA",
+                "BCEECGDDHH",
+                "EEEGGGGGHH",
+                "FFEEJGGHHH",
+                "FEEEJGGIII",
+                "FFJJJJIIII",
+                "FFFJJJJIII"
+            ],
+            "tier": 6,
+            "score": 957
+        },
+        {
+            "number": 596,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "ABBBB",
+                "ABBBB",
+                "CCDDD",
+                "CEDED",
+                "EEEED"
+            ],
+            "tier": 3,
+            "score": 307
+        },
+        {
+            "number": 597,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "BBAAAA",
+                "BBBCCA",
+                "BEEECC",
+                "BEEDDC",
+                "EEEDFC",
+                "EEEFFC"
+            ],
+            "tier": 5,
+            "score": 520
+        },
+        {
+            "number": 598,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "BBAAAAE",
+                "BDACCCE",
+                "BDDCECE",
+                "BDDCECE",
+                "DDEEEEE",
+                "GFFFEEE",
+                "GGGFFFF"
+            ],
+            "tier": 5,
+            "score": 527
+        },
+        {
+            "number": 599,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "BDDCCAAA",
+                "BBDCCCCA",
+                "DDDDCCCA",
+                "DDDDFFEA",
+                "DDFFFFEA",
+                "DFFFEEEG",
+                "HFFFFEEG",
+                "HFFFFEEE"
+            ],
+            "tier": 5,
+            "score": 536
+        },
+        {
+            "number": 600,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "EAAABBBB",
+                "ECAABBBF",
+                "ECDDBBFF",
+                "ECCDDBFF",
+                "EEGGGGFF",
+                "HEGGGGHF",
+                "HEHHGHHH",
+                "HHHHHHHH"
+            ],
+            "tier": 6,
+            "score": 657
+        },
+        {
+            "number": 601,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "BBBBBAAAD",
+                "BBBCCAAAD",
+                "BCCCCAHDD",
+                "FECCCCHHD",
+                "FEECCCHHD",
+                "FEEECIHHD",
+                "FEEEGIIII",
+                "FGGGGIIII",
+                "FFFGGIIII"
+            ],
+            "tier": 6,
+            "score": 880
+        },
+        {
+            "number": 602,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "IIIIIDDAAA",
+                "IIHHIIDAAA",
+                "HHHHDDDADA",
+                "GGHJDJDDDA",
+                "GGHJJJCAAA",
+                "GGGGJECCBB",
+                "GFGEJECCCB",
+                "FFFEEEECBB",
+                "FFFFEFECBB",
+                "FFFFFFECBB"
+            ],
+            "tier": 6,
+            "score": 1047
+        },
+        {
+            "number": 603,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "BBBAC",
+                "BBBAC",
+                "EEECC",
+                "DDECC",
+                "EEEEE"
+            ],
+            "tier": 3,
+            "score": 313
+        },
+        {
+            "number": 604,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "BBBAAA",
+                "BBBBAA",
+                "BBBCAA",
+                "CCCCCD",
+                "EECCFD",
+                "EEFFFD"
+            ],
+            "tier": 4,
+            "score": 412
+        },
+        {
+            "number": 605,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "BBBAAAC",
+                "DBBBAAC",
+                "DDDBAEC",
+                "DDDBAEC",
+                "DFFFGEE",
+                "DDFFGEG",
+                "FFFFGGG"
+            ],
+            "tier": 5,
+            "score": 533
+        },
+        {
+            "number": 606,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "CCBBBBAA",
+                "CCCCBBBA",
+                "CDDCDDBA",
+                "CDDDDDBA",
+                "EEDDDBBF",
+                "EDDDGGGF",
+                "HHHGGGGH",
+                "HHHHHHHH"
+            ],
+            "tier": 4,
+            "score": 420
+        },
+        {
+            "number": 607,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "CCCCBBBA",
+                "CCBBBEAA",
+                "CCCBEEAE",
+                "CCCDDEEE",
+                "FCFFFFEH",
+                "FFFFFFEH",
+                "FFFGGGEH",
+                "GGGGHHHH"
+            ],
+            "tier": 6,
+            "score": 752
+        },
+        {
+            "number": 608,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "IIIIIAAAA",
+                "IHHHAAABA",
+                "IFHHHABBB",
+                "IFHHDDDBB",
+                "GFFFFDDBB",
+                "GFEEEDDDB",
+                "GFEGEECDC",
+                "GFGGECCCC",
+                "GGGGEECCC"
+            ],
+            "tier": 6,
+            "score": 884
+        },
+        {
+            "number": 609,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "BBBACCCJII",
+                "BBAAACJJII",
+                "BBBBBCJJJI",
+                "BBBBCCCIJI",
+                "DBBDCCCIII",
+                "DDDDDCCCFF",
+                "DEEGGGGCCF",
+                "EEEGHGGGCF",
+                "EEEGHGGGGF",
+                "EEEGHHHHHF"
+            ],
+            "tier": 6,
+            "score": 912
+        },
+        {
+            "number": 610,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "EEAAB",
+                "EEABB",
+                "ECCCB",
+                "EEEDD",
+                "EEDDD"
+            ],
+            "tier": 3,
+            "score": 311
+        },
+        {
+            "number": 611,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "AABBBD",
+                "AABBBD",
+                "CCCBDD",
+                "CCDDDD",
+                "ECCDDD",
+                "EECFFF"
+            ],
+            "tier": 3,
+            "score": 312
+        },
+        {
+            "number": 612,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "DAAAAAA",
+                "DAAACAB",
+                "DDFCCBB",
+                "DDFFCCB",
+                "DDFFGEE",
+                "DDFFGGE",
+                "FFFFGGG"
+            ],
+            "tier": 4,
+            "score": 413
+        },
+        {
+            "number": 613,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "CBBBBBAA",
+                "CCCDBBBB",
+                "CCCDDEBE",
+                "CCCDGEEE",
+                "CFFGGGEG",
+                "CFFFFGGG",
+                "HFFFFGGG",
+                "HFFFFFGG"
+            ],
+            "tier": 4,
+            "score": 420
+        },
+        {
+            "number": 614,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "BBCAAAAA",
+                "BBCCCAAE",
+                "BBBCAAAE",
+                "DBBCCGGE",
+                "DBCCFGEE",
+                "DFFFFGEE",
+                "DDDFFGEH",
+                "DDFFFFEH"
+            ],
+            "tier": 6,
+            "score": 742
+        },
+        {
+            "number": 615,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "BBBAAADDD",
+                "BBBAADDDD",
+                "CCBBADDED",
+                "CCBBFDEEE",
+                "CCCCFDIIE",
+                "GGGFFIIEE",
+                "GGGFFIEEE",
+                "GGHHFIIII",
+                "GGGHHHHHH"
+            ],
+            "tier": 6,
+            "score": 893
+        },
+        {
+            "number": 616,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "EEEDDDDBBC",
+                "EEEDFBBBCC",
+                "EEEEFFBBGC",
+                "EHEEFFBGGC",
+                "EHEEFFGGGC",
+                "AHHHHFGGGG",
+                "AHIHHHJJGG",
+                "AIIHJJJJJG",
+                "AIIIIIJJIG",
+                "AIIIIIIIIG"
+            ],
+            "tier": 6,
+            "score": 901
+        },
+        {
+            "number": 617,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "AAAAA",
+                "BDAAC",
+                "BDDAC",
+                "DDEEE",
+                "DEEEE"
+            ],
+            "tier": 3,
+            "score": 313
+        },
+        {
+            "number": 618,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "BBBAAA",
+                "BBAACE",
+                "BAACCE",
+                "BADCEE",
+                "BBDEEE",
+                "BFFFEE"
+            ],
+            "tier": 5,
+            "score": 536
+        },
+        {
+            "number": 619,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "AAABBBB",
+                "AAABBBB",
+                "CAAABBB",
+                "CAABBDD",
+                "CAFEEED",
+                "CCFEGED",
+                "FFFFGGG"
+            ],
+            "tier": 5,
+            "score": 549
+        },
+        {
+            "number": 620,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "CBBBBBAA",
+                "CCCCCBDD",
+                "ECCCDDDD",
+                "ECCCCCDD",
+                "EEFFFFDD",
+                "EEEFFFFF",
+                "HGGFFFFF",
+                "HGFFFFFF"
+            ],
+            "tier": 5,
+            "score": 534
+        },
+        {
+            "number": 621,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "AAAAAAAB",
+                "ACABBBBB",
+                "CCABEBBB",
+                "CDDBEBBB",
+                "CDEEEEEF",
+                "CDEEGEFF",
+                "CDEEGEFH",
+                "CDGGGHHH"
+            ],
+            "tier": 6,
+            "score": 740
+        },
+        {
+            "number": 622,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "BBBCDDAAA",
+                "BBBCCDDAA",
+                "BBBCDDDAA",
+                "EBBCCDDDA",
+                "EEEEEHHAA",
+                "GGEGGHHHA",
+                "FGGGFHHII",
+                "FFFFFHHII",
+                "FFFHHHIII"
+            ],
+            "tier": 6,
+            "score": 866
+        },
+        {
+            "number": 623,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "CCCCCCDDDD",
+                "AACCDCDEDE",
+                "AACBDDDEEE",
+                "BABBGGGEEF",
+                "BABBBGGGGF",
+                "BBBJJGGGGF",
+                "IIIIJGHHFF",
+                "IIIJJJJHFF",
+                "IIIIJHHHHH",
+                "IIIJJHHHHH"
+            ],
+            "tier": 6,
+            "score": 931
+        },
+        {
+            "number": 624,
+            "preset": "VERY_EASY",
+            "size": 5,
+            "stars": 1,
+            "regions": [
+                "BAAAA",
+                "BBAAA",
+                "DECCA",
+                "DEECC",
+                "DEEEC"
+            ],
+            "tier": 3,
+            "score": 309
+        },
+        {
+            "number": 625,
+            "preset": "EASY",
+            "size": 6,
+            "stars": 1,
+            "regions": [
+                "CCAABB",
+                "CCACBB",
+                "CCCCDD",
+                "EEEFFD",
+                "EFFFFF",
+                "FFFFFF"
+            ],
+            "tier": 3,
+            "score": 312
+        },
+        {
+            "number": 626,
+            "preset": "MEDIUM",
+            "size": 7,
+            "stars": 1,
+            "regions": [
+                "CCBBAAA",
+                "CCBBBBA",
+                "CCCEEBA",
+                "DFEEEAA",
+                "DFEEGAA",
+                "DFGGGAA",
+                "DGGGGGG"
+            ],
+            "tier": 5,
+            "score": 547
+        },
+        {
+            "number": 627,
+            "preset": "TRICKY",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "CCBBBBAA",
+                "CCBBBBBA",
+                "CDDBBBBA",
+                "CCDDBBAA",
+                "EEDDDDFF",
+                "EEEDDFFF",
+                "EEEGFFFG",
+                "HHHGGGGG"
+            ],
+            "tier": 4,
+            "score": 420
+        },
+        {
+            "number": 628,
+            "preset": "HARD",
+            "size": 8,
+            "stars": 1,
+            "regions": [
+                "BBBBBAAA",
+                "BBBCCDDD",
+                "BCCCDDDD",
+                "BCCDDDDD",
+                "FFCEEEDD",
+                "FHHEGEDD",
+                "HHEEGDDD",
+                "HHHHGGGD"
+            ],
+            "tier": 6,
+            "score": 696
+        },
+        {
+            "number": 629,
+            "preset": "EXPERT",
+            "size": 9,
+            "stars": 2,
+            "regions": [
+                "AAACDDEEE",
+                "BAACCDDEE",
+                "BAACDDDEE",
+                "BAACCDEEE",
+                "BBBCHDEEE",
+                "BFFFHHHII",
+                "FFFHHHHHI",
+                "FFGGGGHHI",
+                "FFGGGGIII"
+            ],
+            "tier": 6,
+            "score": 868
+        },
+        {
+            "number": 630,
+            "preset": "MASTER",
+            "size": 10,
+            "stars": 2,
+            "regions": [
+                "AAAAEEEFFF",
+                "AAAADDEEEF",
+                "AAAADEEFFF",
+                "ABBDDEEFFF",
+                "ABBDDDIIIF",
+                "BBDDGDIJIF",
+                "BCCGGDIJII",
+                "CCHGGDJJII",
+                "CCHGGGGJJJ",
+                "CCHHHHHHHH"
+            ],
+            "tier": 6,
+            "score": 1029
+        }
+    ]
+}
