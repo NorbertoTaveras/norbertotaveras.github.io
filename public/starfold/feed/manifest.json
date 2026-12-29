@@ -6,6 +6,11 @@
             "file": "daily-0001-0450.json",
             "firstNumber": 1,
             "lastNumber": 450
+        },
+        {
+            "file": "daily-0451-0540.json",
+            "firstNumber": 451,
+            "lastNumber": 540
         }
     ],
     "practice": "practice.json"
