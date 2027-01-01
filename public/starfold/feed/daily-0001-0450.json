@@ -25,15 +25,15 @@
             "size": 6,
             "stars": 1,
             "regions": [
-                "BBBAAC",
-                "BBAACC",
-                "EDDFCC",
-                "EDDFCC",
-                "EDFFFC",
-                "DDFFCC"
+                "AAACCC",
+                "AABBCC",
+                "AEBFCC",
+                "DEBFCC",
+                "DEEFFC",
+                "DEFFFF"
             ],
-            "tier": 5,
-            "score": 538
+            "tier": 4,
+            "score": 412
         },
         {
             "number": 3,
@@ -271,15 +271,15 @@
             "size": 6,
             "stars": 1,
             "regions": [
-                "AAAACC",
-                "AABBBC",
-                "EAADDC",
-                "EEEDDD",
-                "EEEFDD",
-                "EEEFFD"
+                "BCCADD",
+                "BBCADD",
+                "EBCCDD",
+                "EECCDD",
+                "FEEEDD",
+                "FFFFFD"
             ],
-            "tier": 5,
-            "score": 530
+            "tier": 4,
+            "score": 418
         },
         {
             "number": 17,
